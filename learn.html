@@ -132,13 +132,14 @@
 <div class="toast" id="toast"></div>
 
 <script src="bank.js?v=426"></script>
-<script src="src/learn_a.js?v=3"></script>
-<script src="src/learn_b.js?v=3"></script>
+<script src="src/learn_a.js?v=4"></script>
+<script src="src/learn_b.js?v=4"></script>
 <script>
 (function(){
   'use strict';
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function qById(id){ for (var i=0;i<BANK.length;i++) if (BANK[i].id===id) return BANK[i]; return null; }
   function shuffle(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   function toast(m){ var t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(function(){t.style.display='none';},1600); }
 
@@ -178,11 +179,17 @@
   /* ---------- 学一点考一点 ---------- */
   var MQ=null;
   function pickQuizQuestions(cfg){
-    var pool = BANK.filter(function(q){
-      if (q.ch !== cfg.ch) return false;
-      if (cfg.sub && q.sub !== cfg.sub) return false;
-      return q.type==='single' || q.type==='tf';
-    });
+    var pool;
+    if (cfg.ids && cfg.ids.length){
+      pool = [];
+      cfg.ids.forEach(function(id){ var q=qById(id); if (q && (q.type==='single'||q.type==='tf')) pool.push(q); });
+    } else {
+      pool = BANK.filter(function(q){
+        if (q.ch !== cfg.ch) return false;
+        if (cfg.sub && q.sub !== cfg.sub) return false;
+        return q.type==='single' || q.type==='tf';
+      });
+    }
     if(!pool.length) return [];
     var singles=shuffle(pool.filter(function(q){return q.type==='single';})), tfs=shuffle(pool.filter(function(q){return q.type==='tf';}));
     var n=Math.min(cfg.n||3, pool.length), out=[];
@@ -197,12 +204,12 @@
   function renderQuizBox(){
     var cfg=MQ.cfg;
     var goBtn='<a class="btn small ghost" href="index.html#ch='+cfg.ch+'">去本章刷全部题 →</a>';
-    if(!MQ.qs.length) return '<div class="quizbox"><h3>🎯 学一点考一点</h3><p>本节暂无选择题，'+goBtn+'</p></div>';
+    if(!MQ.qs.length) return '<div class="quizbox"><h3>🎯 学一点考一点（只考本节）</h3><p>本节暂无选择题，'+goBtn+'</p></div>';
     if(MQ.i>=MQ.qs.length){
-      return '<div class="quizbox"><h3>🎯 学一点考一点 · 完成</h3><p>本节小测答对 <b>'+MQ.right+' / '+MQ.qs.length+'</b> 题。'+(MQ.right===MQ.qs.length?' 全对，太稳了！':' 错题进了错题本，回刷题页可重练。')+'</p><div class="row">'+goBtn+'<button class="btn small" id="mqAgain">换一组再测</button></div></div>';
+      return '<div class="quizbox"><h3>🎯 学一点考一点（只考本节）· 完成</h3><p>本节小测答对 <b>'+MQ.right+' / '+MQ.qs.length+'</b> 题。'+(MQ.right===MQ.qs.length?' 全对，太稳了！':' 错题进了错题本，回刷题页可重练。')+'</p><div class="row">'+goBtn+'<button class="btn small" id="mqAgain">换一组再测</button></div></div>';
     }
     var q=MQ.qs[MQ.i];
-    var h='<div class="quizbox"><h3>🎯 学一点考一点 · 第 '+(MQ.i+1)+' / '+MQ.qs.length+' 题</h3>';
+    var h='<div class="quizbox"><h3>🎯 学一点考一点（只考本节）· 第 '+(MQ.i+1)+' / '+MQ.qs.length+' 题</h3>';
     h+='<div class="q">'+esc(q.q)+'</div>';
     if(q.code) h+='<pre style="background:#0f2233;color:#e7eff7;border-radius:9px;padding:9px 11px;overflow-x:auto;font-size:12.5px;white-space:pre;">'+esc(q.code)+'</pre>';
     var opts=(q.type==='tf')?['对','错']:q.opts, labels=['A','B','C','D'];
