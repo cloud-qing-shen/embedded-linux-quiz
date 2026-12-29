@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>嵌入式Linux 从零学习 · 重点考什么 + 整段PPT逐页看</title>
+<title>嵌入式Linux 从零学习 · 重点考什么 + 整段PPT逐页看 + 学后自测</title>
 <style>
   :root{ --bg:#eef2f6; --card:#fff; --ink:#1f2328; --muted:#5b6570; --blue:#1b4f72; --blue2:#2e86c1; --line:#d5dde5; --ok:#1e8e4e; --okbg:#eaf7ee; --bad:#c93c3c; --badbg:#fdeeee; --gold:#8a5a00; --goldbg:#fffaf0; }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -34,7 +34,6 @@
   .crumbs{font-size:13px;color:var(--muted);margin:2px 2px 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .card{background:var(--card);border-radius:16px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 6px rgba(20,40,60,.08);}
   h1.sec-title{font-size:22px;color:var(--blue);margin:0 0 8px;}
-  /* 本节重点考什么 */
   .examhead{background:linear-gradient(180deg,#f3f9ff,#fff);border:1.5px solid #c7dbf3;}
   .eh-title{font-size:18.5px;font-weight:800;color:#12395e;margin-bottom:6px;}
   .eh-lead{background:#fff;border-left:4px solid var(--blue2);border-radius:0 8px 8px 0;padding:8px 12px;font-size:16.5px;font-weight:600;color:#12395e;margin:4px 0 8px;}
@@ -46,7 +45,6 @@
   .eh-row .eh-text{font-size:15.5px;}
   .eh-row ul{margin:0;padding-left:20px;}
   .eh-row li{margin:2px 0;}
-  /* 整段PPT上下滑动 */
   .pptcard{padding:12px 12px 14px;}
   .ppt-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:2px 4px 8px;}
   .ppt-head b{font-size:17px;color:#12395e;}
@@ -56,8 +54,7 @@
   .pptslide .cap{display:flex;gap:8px;align-items:baseline;padding:6px 10px;background:#f3f7fb;border-bottom:1px solid var(--line);font-size:13px;color:#12395e;}
   .pptslide .cap b{flex:0 0 auto;color:#1b4f72;font-size:13.5px;}
   .pptslide .cap span{color:var(--muted);}
-  .pptslide img{display:block;width:100%;height:auto;background:#fff;}
-  .pptslide .note{font-size:12px;color:#8a5a00;background:#fffaf0;padding:4px 10px;border-top:1px dashed #e0c58a;}
+  .pptslide img{display:block;width:100%;height:auto;background:#fff;cursor:zoom-in;}
   .cut{margin:0;padding:8px 10px 10px;background:#fffaf0;border-top:1px dashed #e0c58a;}
   .cut .cut-t{font-size:12.5px;color:#8a5a00;margin-bottom:6px;}
   .cut img{display:block;max-width:100%;height:auto;border-radius:8px;border:1px solid #ecd9ab;margin:6px 0;}
@@ -77,7 +74,8 @@
   .notesbox.blurred li span{filter:blur(6px);cursor:pointer;}
   .notesbox.blurred li span.revealed{filter:none;}
   .quizbox{margin-top:2px;border:1px solid #bfe3c8;background:#f6fcf8;border-radius:12px;padding:12px 14px;}
-  .quizbox h3{margin:0 0 8px;font-size:16px;color:#1e7a45;}
+  .quizbox h3{margin:0 0 4px;font-size:16.5px;color:#1e7a45;}
+  .quizsub{font-size:13px;color:#4a6b55;margin-bottom:6px;}
   .quizbox .q{font-weight:600;font-size:16.5px;margin:4px 0 8px;}
   .quizbox .opt{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;margin:8px 0;font-size:16px;cursor:pointer;color:var(--ink);min-height:46px;}
   .quizbox .opt .lbl{flex:0 0 26px;height:26px;border-radius:50%;background:#eef2f6;color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;}
@@ -87,27 +85,35 @@
   .quizbox .fb{border-radius:10px;padding:9px 11px;margin-top:8px;font-size:15px;white-space:pre-wrap;}
   .quizbox .fb.right{background:var(--okbg);border:1px solid #b9e0c7;}
   .quizbox .fb.wrong{background:var(--badbg);border:1px solid #efc2c2;}
+  .quizbox .fb.info{background:#f2f6fa;border:1px solid #cbd9e6;}
   .quizbox .srcbox{margin-top:8px;padding:7px 10px;border-radius:9px;background:#fffaf0;border:1px dashed #e0c58a;font-size:13px;color:#6b4f16;white-space:pre-wrap;}
+  .ansimgs2{margin-top:9px;}
+  .ansimgs2 .t{font-size:13px;color:#12395e;font-weight:700;margin-bottom:4px;}
+  .ansimgs2 img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:9px;margin:7px 0 2px;background:#fff;}
+  .ansimgs2 .cap{font-size:12px;color:var(--muted);margin-bottom:4px;}
+  .quizbox textarea{width:100%;min-height:80px;border:1.5px solid var(--line);border-radius:11px;padding:9px 11px;font-size:15.5px;font-family:inherit;resize:vertical;margin:6px 0;}
   .btn{display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:11px;padding:10px 16px;font-size:15.5px;font-weight:600;background:var(--blue);color:#fff;cursor:pointer;min-height:46px;text-decoration:none;}
   .btn.ghost{background:#eef3f8;color:var(--blue);border:1.5px solid #cfdbe6;}
   .btn.green{background:var(--ok);}
+  .btn.okb{background:var(--ok);}
+  .btn.badb{background:var(--bad);}
   .btn.small{font-size:13.5px;padding:7px 12px;min-height:38px;border-radius:9px;}
   .btn:active{opacity:.85;}
   .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;}
   .pager{display:flex;justify-content:space-between;margin-top:12px;}
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(20,30,40,.86);color:#fff;padding:8px 15px;border-radius:999px;font-size:14px;z-index:120;display:none;}
-  .lbx{position:fixed;inset:0;background:rgba(10,16,22,.96);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px 8px;}
-  .lbx img{max-width:100%;max-height:80vh;border-radius:8px;background:#fff;box-shadow:0 4px 30px rgba(0,0,0,.5);}
-  .lbx .cap{color:#dfe8f0;font-size:14px;margin-top:9px;text-align:center;max-width:92%;}
-  .lbx .nav{display:flex;gap:14px;align-items:center;margin-top:9px;color:#fff;}
-  .lbx .nav button{background:rgba(255,255,255,.18);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-size:15px;cursor:pointer;min-height:44px;}
-  .lbx .close{position:absolute;top:12px;right:14px;color:#fff;font-size:15px;background:rgba(255,255,255,.18);border:none;border-radius:999px;padding:8px 14px;cursor:pointer;}
   .jump{position:fixed;right:16px;bottom:18px;z-index:40;background:#1b4f72;color:#fff;border:none;border-radius:999px;padding:10px 14px;font-size:13.5px;box-shadow:0 3px 12px rgba(0,0,0,.25);cursor:pointer;}
   .notes-page .group{margin-bottom:14px;}
   .notes-page h2{font-size:18px;color:var(--blue);margin:14px 0 6px;}
   .notes-page h3{font-size:15.5px;margin:10px 0 4px;color:#12395e;}
   .notes-page label{display:flex;gap:9px;align-items:flex-start;padding:6px 8px;border-bottom:1px dashed #e3e9ef;font-size:15.5px;cursor:pointer;}
   .notes-page input[type=checkbox]{margin-top:5px;width:18px;height:18px;flex:0 0 auto;}
+  .lbx{position:fixed;inset:0;background:rgba(10,16,22,.96);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px 8px;}
+  .lbx img{max-width:100%;max-height:80vh;border-radius:8px;background:#fff;box-shadow:0 4px 30px rgba(0,0,0,.5);}
+  .lbx .cap{color:#dfe8f0;font-size:14px;margin-top:9px;text-align:center;max-width:92%;}
+  .lbx .nav{display:flex;gap:14px;align-items:center;margin-top:9px;color:#fff;}
+  .lbx .nav button{background:rgba(255,255,255,.18);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-size:15px;cursor:pointer;min-height:44px;}
+  .lbx .close{position:absolute;top:12px;right:14px;color:#fff;font-size:15px;background:rgba(255,255,255,.18);border:none;border-radius:999px;padding:8px 14px;cursor:pointer;}
   @media (max-width: 900px){
     .layout{display:block;padding:10px;}
     aside{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;padding:8px;white-space:nowrap;margin-bottom:10px;scrollbar-width:none;}
@@ -129,7 +135,7 @@
 <body>
 <header class="top">
   <div class="brandrow">
-    <div class="brand">嵌入式Linux 从零学习<span class="who">先看重点考什么 → 整段PPT逐页滑 → 精讲代码 → 手写笔记 → 小测</span></div>
+    <div class="brand">嵌入式Linux 从零学习<span class="who">重点考什么 → 整段PPT逐页滑 → 精讲代码 → 手写笔记 → 学后自测</span></div>
     <div class="navlinks">
       <a href="learn.html" class="active">📚 知识学习</a>
       <a href="index.html">✍️ 刷题练习</a>
@@ -147,8 +153,10 @@
 
 <script src="bank.js?v=426"></script>
 <script src="src/slide_meta.js?v=1"></script>
-<script src="src/learn_a.js?v=5"></script>
-<script src="src/learn_b.js?v=5"></script>
+<script src="src/ans_imgs.js?v=1"></script>
+<script src="src/q2sec.js?v=1"></script>
+<script src="src/learn_a.js?v=6"></script>
+<script src="src/learn_b.js?v=6"></script>
 <script>
 (function(){
   'use strict';
@@ -158,15 +166,20 @@
   function qById(id){ for (var i=0;i<BANK.length;i++) if (BANK[i].id===id) return BANK[i]; return null; }
   function toast(m){ var t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(function(){t.style.display='none';},1600); }
 
-  var LKEY='emb_learn_v2', store={learned:{}, last:''};
+  var LKEY='emb_learn_v3', store={learned:{}, last:''};
   try{ var raw=localStorage.getItem(LKEY); if(raw){ var p=JSON.parse(raw); if(p&&p.learned) store=p; } }catch(e){}
-  // 兼容旧记录
-  try{ var old=localStorage.getItem('emb_learn_v1'); if(old){ var op=JSON.parse(old); if(op&&op.learned){ for(var k in op.learned) if(!store.learned[k]) store.learned[k]=1; } } }catch(e){}
+  (function(){ try{ ['emb_learn_v1','emb_learn_v2'].forEach(function(k){ var o=localStorage.getItem(k); if(o){ var op=JSON.parse(o); if(op&&op.learned){ for(var s in op.learned) if(!store.learned[s]) store.learned[s]=1; } } }); }catch(e){} })();
   function save(){ try{ localStorage.setItem(LKEY, JSON.stringify(store)); }catch(e){} }
 
-  var flat=[];
-  LEARN.forEach(function(ch){ ch.sections.forEach(function(s){ flat.push({chId:ch.id, chName:ch.name, sec:s}); }); });
-  var learnedCount = function(){ return flat.filter(function(x){ return store.learned[x.sec.id]; }).length; };
+  var flat=[]; var secCh={};
+  LEARN.forEach(function(ch){ ch.sections.forEach(function(s){ flat.push({chId:ch.id, chName:ch.name, sec:s}); secCh[s.id]=ch.id; }); });
+  var learnedCount=function(){ return flat.filter(function(x){ return store.learned[x.sec.id]; }).length; };
+
+  /* 每节的自测题：全部客观题（quiz.ids）+ 归属本节的简答/操作题（q2sec 反向） */
+  var SEC_OBJ={}, SEC_SUBJ={};
+  LEARN.forEach(function(ch){ ch.sections.forEach(function(s){ SEC_OBJ[s.id]=(s.quiz&&s.quiz.ids)?s.quiz.ids.slice():[]; }); });
+  BANK.forEach(function(q){ if(q.type==='short'||q.type==='op'){ var sid=(window.Q2SEC||{})[q.id]; if(sid){ (SEC_SUBJ[sid]=SEC_SUBJ[sid]||[]).push(q.id); } } });
+  function totalTestCount(sid){ return (SEC_OBJ[sid]||[]).length + (SEC_SUBJ[sid]||[]).length; }
 
   function renderSide(activeId, filter){
     var f=(filter||'').trim().toLowerCase();
@@ -174,11 +187,7 @@
     var n=learnedCount(), pct=Math.round(n/flat.length*100);
     h+='<div class="pbar">已学完 <b>'+n+' / '+flat.length+'</b> 节 · 学习进度 '+pct+'%<div class="bar"><i style="width:'+pct+'%"></i></div></div>';
     LEARN.forEach(function(ch){
-      var secs=ch.sections.filter(function(s){
-        if(!f) return true;
-        var hay=(s.title+' '+(s.notes||[]).join(' ')+' '+(s.lead||'')).toLowerCase();
-        return hay.indexOf(f)>=0;
-      });
+      var secs=ch.sections.filter(function(s){ if(!f) return true; var hay=(s.title+' '+(s.notes||[]).join(' ')+' '+(s.lead||'')).toLowerCase(); return hay.indexOf(f)>=0; });
       if(!secs.length) return;
       h+='<div class="ch">'+esc(ch.name)+'</div>';
       secs.forEach(function(s){
@@ -193,65 +202,103 @@
     for(var i=0;i<els.length;i++) els[i].onclick=function(){ location.hash='sec='+this.getAttribute('data-id'); };
   }
 
-  /* ---------- 学一点考一点 ---------- */
-  var MQ=null;
-  function pickQuizQuestions(cfg){
-    var pool;
-    if(cfg.ids && cfg.ids.length){
-      pool=[]; cfg.ids.forEach(function(id){ var q=qById(id); if(q&&(q.type==='single'||q.type==='tf')) pool.push(q); });
-    } else {
-      pool=BANK.filter(function(q){ if(q.ch!==cfg.ch) return false; if(cfg.sub&&q.sub!==cfg.sub) return false; return q.type==='single'||q.type==='tf'; });
-    }
-    if(!pool.length) return [];
-    var singles=shuffle(pool.filter(function(q){return q.type==='single';})), tfs=shuffle(pool.filter(function(q){return q.type==='tf';}));
-    var n=Math.min(cfg.n||4, pool.length), out=[];
-    while(out.length<n && (singles.length||tfs.length)){
-      if(tfs.length&&(out.length%3===2||!singles.length)) out.push(tfs.shift()); else if(singles.length) out.push(singles.shift()); else out.push(tfs.shift());
-    }
-    return shuffle(out);
+  /* ---------- 学后自测（完整版：覆盖本节全部考点题） ---------- */
+  var ST=null;
+  function imgPath(k){ return k.indexOf('lab')===0 ? 'img/lab/'+k+'.jpg' : 'img/slides/'+k+'.jpg'; }
+  function answerImgsHtml(q){
+    var keys=(window.ANS_IMGS||{})[q.id]; if(!keys||!keys.length) return '';
+    var caps=window.ANS_CAPS||{};
+    var h='<div class="ansimgs2"><div class="t">🖼 参考答案配图</div>';
+    keys.forEach(function(k){ h+='<img loading="lazy" src="'+imgPath(k)+'" alt=""><div class="cap">'+esc(caps[k]||k)+'</div>'; });
+    return h+'</div>';
   }
-  function startQuiz(cfg){ MQ={qs:pickQuizQuestions(cfg),i:0,right:0,state:null,cfg:cfg}; }
-  function renderQuizBox(){
-    var cfg=MQ.cfg;
-    var goBtn='<a class="btn small ghost" href="index.html#ch='+cfg.ch+'">去本章刷全部题 →</a>';
-    if(!MQ.qs.length) return '<div class="quizbox"><h3>🎯 学一点考一点（只考本节）</h3><p>本节暂无选择题，'+goBtn+'</p></div>';
-    if(MQ.i>=MQ.qs.length){
-      return '<div class="quizbox"><h3>🎯 学一点考一点（只考本节）· 完成</h3><p>本节小测答对 <b>'+MQ.right+' / '+MQ.qs.length+'</b> 题。'+(MQ.right===MQ.qs.length?' 全对，太稳了！':' 错题进了错题本，回刷题页可重练。')+'</p><div class="row">'+goBtn+'<button class="btn small" id="mqAgain">换一组再测</button></div></div>';
+  function startTest(secId, mode, onlyIds){
+    var objs=(SEC_OBJ[secId]||[]).map(qById).filter(Boolean);
+    var subs=(SEC_SUBJ[secId]||[]).map(qById).filter(Boolean);
+    var qs;
+    if(onlyIds) qs=onlyIds.map(qById).filter(Boolean);
+    else if(mode==='quick') qs=shuffle(objs.slice()).slice(0,Math.min(4, objs.length));
+    else qs=shuffle(objs.slice()).concat(shuffle(subs.slice()));
+    ST={secId:secId, qs:qs, i:0, right:0, wrong:[], state:null, revealed:false, mode:(onlyIds?'wrong':(mode||'full'))};
+  }
+  function renderTestBox(){
+    var sid=ST.secId, objN=(SEC_OBJ[sid]||[]).length, subN=(SEC_SUBJ[sid]||[]).length;
+    var goBtn='<a class="btn small ghost" href="index.html#ch='+(secCh[sid]||'all')+'">去本章刷全部题 →</a>';
+    if(!ST.qs.length) return '<div class="quizbox"><h3>🎯 学后自测</h3><p>本节暂无自测题，'+goBtn+'</p></div>';
+    if(ST.i>=ST.qs.length){
+      var pct=Math.round(ST.right/ST.qs.length*100);
+      var h='<div class="quizbox"><h3>🎯 学后自测 · 完成</h3><p>本次共测 <b>'+ST.qs.length+'</b> 题，答对 <b>'+ST.right+' / '+ST.qs.length+'</b>（'+pct+'%）。'+(ST.wrong.length?' 错题如下，建议“只重测错题”后再过一遍。':' 全对！本节考点过关 ✅')+'</p>';
+      if(ST.wrong.length){
+        h+='<div class="row" style="margin:6px 0 2px"><b style="font-size:14.5px;color:#a33">本次错题（'+ST.wrong.length+' 题）</b></div><ul class="wronglist">';
+        ST.wrong.forEach(function(id){ var q=qById(id); if(q) h+='<li><span class="qtype t-'+q.type+'">'+({single:'选择',tf:'判断',short:'简答',op:'操作'})[q.type]+'</span>'+esc(q.q.slice(0,66))+(q.q.length>66?'…':'')+'</li>'; });
+        h+='</ul>';
+      }
+      h+='<div class="row" style="margin-top:8px">';
+      if(ST.wrong.length) h+='<button class="btn small" id="stWrong">只重测错题（'+ST.wrong.length+'）</button>';
+      h+='<button class="btn small ghost" id="stAgain">全部再测一遍</button><button class="btn small ghost" id="stQuick">⚡ 快速测 4 题</button>'+goBtn+'</div></div>';
+      return h;
     }
-    var q=MQ.qs[MQ.i];
-    var h='<div class="quizbox"><h3>🎯 学一点考一点（只考本节）· 第 '+(MQ.i+1)+' / '+MQ.qs.length+' 题</h3>';
-    h+='<div class="q">'+esc(q.q)+'</div>';
+    var q=ST.qs[ST.i];
+    var modeTxt = ST.mode==='quick' ? '（快速测 4 题）' : (ST.mode==='wrong' ? '（重测错题）' : '（覆盖本节全部考点：选择/判断 '+objN+' 题 + 简答/操作 '+subN+' 题）');
+    var h='<div class="quizbox"><h3>🎯 学后自测 '+modeTxt+'</h3><div class="quizsub">第 '+(ST.i+1)+' / '+ST.qs.length+' 题 · 已答对 '+ST.right+' 题</div>';
+    h+='<div class="q"><span class="qtype2">'+({single:'单选',tf:'判断',short:'简答/分析',op:'操作题'})[q.type]+'</span>'+esc(q.q)+'</div>';
     if(q.code) h+='<pre style="background:#0f2233;color:#e7eff7;border-radius:9px;padding:9px 11px;overflow-x:auto;font-size:12.5px;white-space:pre;">'+esc(q.code)+'</pre>';
-    var opts=(q.type==='tf')?['对','错']:q.opts, labels=['A','B','C','D'];
-    for(var i=0;i<opts.length;i++){
-      var cls='opt';
-      if(MQ.state){ if(q.type==='tf'){ if(i===(q.ans?0:1)) cls+=' showok'; } else if(i===q.ans) cls+=' showok'; if(MQ.state.choice===i) cls += MQ.state.ok?' ok':' bad'; }
-      h+='<button class="'+cls+'" data-mq="'+i+'"><span class="lbl">'+(q.type==='tf'?(i===0?'✓':'✗'):labels[i])+'</span><span>'+esc(opts[i])+'</span></button>';
-    }
-    if(MQ.state){
-      var rightTxt=q.type==='tf'?(q.ans?'对':'错'):labels[q.ans]+'. '+q.opts[q.ans];
-      h+='<div class="fb '+(MQ.state.ok?'right':'wrong')+'"><b>'+(MQ.state.ok?'✅ 答对了':'❌ 答错了')+'（正确答案：'+esc(rightTxt)+'）</b>'+esc(q.exp)+'</div>';
-      h+='<div class="srcbox">📌 考点出处：'+esc(q.src)+'</div>';
-      h+='<div class="row" style="margin-top:10px"><button class="btn small" id="mqNext">'+(MQ.i+1>=MQ.qs.length?'看结果':'下一题 →')+'</button></div>';
+    if(q.type==='single'||q.type==='tf'){
+      var opts=(q.type==='tf')?['对','错']:q.opts, labels=['A','B','C','D'];
+      for(var i=0;i<opts.length;i++){
+        var cls='opt';
+        if(ST.state){ if(q.type==='tf'){ if(i===(q.ans?0:1)) cls+=' showok'; } else if(i===q.ans) cls+=' showok'; if(ST.state.choice===i) cls += ST.state.ok?' ok':' bad'; }
+        h+='<button class="'+cls+'" data-mq="'+i+'"><span class="lbl">'+(q.type==='tf'?(i===0?'✓':'✗'):labels[i])+'</span><span>'+esc(opts[i])+'</span></button>';
+      }
+      if(ST.state){
+        var rightTxt=q.type==='tf'?(q.ans?'对':'错'):labels[q.ans]+'. '+q.opts[q.ans];
+        h+='<div class="fb '+(ST.state.ok?'right':'wrong')+'"><b>'+(ST.state.ok?'✅ 答对了':'❌ 答错了')+'（正确答案：'+esc(rightTxt)+'）</b>'+esc(q.exp)+'</div>';
+        h+='<div class="srcbox">📌 考点出处：'+esc(q.src)+'</div>';
+        h+=answerImgsHtml(q);
+        h+='<div class="row" style="margin-top:10px"><button class="btn small" id="stNext">'+(ST.i+1>=ST.qs.length?'看结果':'下一题 →')+'</button></div>';
+      }
+    } else {
+      if(!ST.revealed){
+        h+='<textarea placeholder="先在平板上写出你的答案/命令思路，再点“查看参考答案”对照"></textarea>';
+        h+='<div class="row"><button class="btn small" id="stReveal">查看参考答案</button></div>';
+      } else {
+        h+='<div class="fb info"><b>📖 参考答案</b>'+esc(q.exp)+'</div>';
+        h+='<div class="srcbox">📌 考点出处：'+esc(q.src)+'</div>';
+        h+=answerImgsHtml(q);
+        if(!ST.state){
+          h+='<div class="row" style="margin-top:9px"><button class="btn small okb" id="stOk">我答对了</button><button class="btn small badb" id="stBad">没答对</button></div>';
+        } else {
+          h+='<div class="fb '+(ST.state.ok?'right':'wrong')+'"><b>'+(ST.state.ok?'已记为：答对':'已记为：答错（已记入本次错题）')+'</b></div>';
+          h+='<div class="row" style="margin-top:8px"><button class="btn small" id="stNext">'+(ST.i+1>=ST.qs.length?'看结果':'下一题 →')+'</button></div>';
+        }
+      }
     }
     return h+'</div>';
   }
-  function bindQuizBox(){
+  function rerenderTest(){
+    var box=document.querySelector('.quizbox'); if(!box) return;
+    var tmp=document.createElement('div'); tmp.innerHTML=renderTestBox();
+    box.parentNode.replaceChild(tmp.firstChild, box); bindTestBox();
+  }
+  function recordResult(q, ok){
+    ST.state={ok:ok}; if(ok) ST.right++; else ST.wrong.push(q.id);
+  }
+  function bindTestBox(){
     var box=document.querySelector('.quizbox'); if(!box) return;
     var btns=box.querySelectorAll('[data-mq]');
     for(var i=0;i<btns.length;i++) btns[i].onclick=function(){
-      if(MQ.state) return;
-      var idx=parseInt(this.getAttribute('data-mq'),10), q=MQ.qs[MQ.i];
+      if(ST.state) return;
+      var idx=parseInt(this.getAttribute('data-mq'),10), q=ST.qs[ST.i];
       var ok=(q.type==='tf')?((idx===0)===q.ans):(idx===q.ans);
-      MQ.state={choice:idx,ok:ok}; if(ok) MQ.right++; rerenderQuiz();
+      recordResult(q, ok); rerenderTest();
     };
-    var nx=box.querySelector('#mqNext'); if(nx) nx.onclick=function(){ MQ.i++; MQ.state=null; rerenderQuiz(); };
-    var ag=box.querySelector('#mqAgain'); if(ag) ag.onclick=function(){ startQuiz(MQ.cfg); rerenderQuiz(); };
-  }
-  function rerenderQuiz(){
-    var box=document.querySelector('.quizbox'); if(!box) return;
-    var tmp=document.createElement('div'); tmp.innerHTML=renderQuizBox();
-    box.parentNode.replaceChild(tmp.firstChild, box); bindQuizBox();
+    var rv=box.querySelector('#stReveal'); if(rv) rv.onclick=function(){ ST.revealed=true; rerenderTest(); };
+    var okb=box.querySelector('#stOk'); if(okb) okb.onclick=function(){ recordResult(ST.qs[ST.i], true); rerenderTest(); };
+    var badb=box.querySelector('#stBad'); if(badb) badb.onclick=function(){ recordResult(ST.qs[ST.i], false); rerenderTest(); };
+    var nx=box.querySelector('#stNext'); if(nx) nx.onclick=function(){ ST.i++; ST.state=null; ST.revealed=false; rerenderTest(); };
+    var ag=box.querySelector('#stAgain'); if(ag) ag.onclick=function(){ startTest(ST.secId,'full'); rerenderTest(); };
+    var qt=box.querySelector('#stQuick'); if(qt) qt.onclick=function(){ startTest(ST.secId,'quick'); rerenderTest(); };
+    var wr=box.querySelector('#stWrong'); if(wr) wr.onclick=function(){ var ids=ST.wrong.slice(); startTest(ST.secId,'wrong',ids); rerenderTest(); };
   }
 
   /* ---------- 整段 PPT 上下滑动 ---------- */
@@ -294,7 +341,7 @@
     var item=flat[idx], sec=item.sec, chId=item.chId;
     store.last=secId; save();
     renderSide(secId,'');
-    startQuiz(sec.quiz||{ch:chId,n:3});
+    startTest(sec.id, 'full');
     var done=!!store.learned[sec.id];
 
     var h='<div class="crumbs"><span>'+esc(item.chName)+' · 第 '+(idx+1)+' / '+flat.length+' 节</span><span style="flex:1"></span><button class="btn small '+(done?'green':'ghost')+'" id="btnLearned">'+(done?'✅ 已学完（点击取消）':'☐ 标记为已学完')+'</button></div>';
@@ -315,14 +362,10 @@
     h+=buildPptHtml(sec);
 
     /* ③ 文字精讲 + 代码 */
-    hit: {
-      h+='<div class="card" id="detailcard"><div class="row" style="margin-bottom:4px"><b style="color:#12395e;font-size:17px">📖 文字精讲（看完 PPT 再对一遍）</b></div>';
-      h+='<div class="kbody">'+sec.html+'</div>';
-      if(sec.code && sec.code.length){
-        sec.code.forEach(function(cb){ h+='<div class="codeh">💻 '+esc(cb.t)+'</div><pre class="code">'+esc(cb.c)+'</pre>'; });
-      }
-      h+='</div>';
-    }
+    h+='<div class="card" id="detailcard"><div class="row" style="margin-bottom:4px"><b style="color:#12395e;font-size:17px">📖 文字精讲（看完 PPT 再对一遍）</b></div>';
+    h+='<div class="kbody">'+sec.html+'</div>';
+    if(sec.code && sec.code.length){ sec.code.forEach(function(cb){ h+='<div class="codeh">💻 '+esc(cb.t)+'</div><pre class="code">'+esc(cb.c)+'</pre>'; }); }
+    h+='</div>';
 
     /* ④ 手写笔记 */
     if(sec.notes && sec.notes.length){
@@ -331,15 +374,15 @@
       h+='</ol></div></div>';
     }
 
-    /* ⑤ 小测 */
-    h+='<div class="card" id="quizcard">'+renderQuizBox()+'</div>';
+    /* ⑤ 学后自测（完整版） */
+    h+='<div class="card" id="quizcard">'+renderTestBox()+'</div>';
     h+='<div class="pager">';
     h+=(idx>0)?'<a class="btn ghost" href="#sec='+flat[idx-1].sec.id+'">← 上一节</a>':'<span></span>';
     h+=(idx<flat.length-1)?'<a class="btn" href="#sec='+flat[idx+1].sec.id+'">下一节 →</a>':'<a class="btn" href="index.html">去刷题 →</a>';
     h+='</div>';
 
     $('main').innerHTML=h;
-    bindQuizBox();
+    bindTestBox();
     $('btnLearned').onclick=function(){
       if(store.learned[sec.id]) delete store.learned[sec.id]; else store.learned[sec.id]=1;
       save(); toast(store.learned[sec.id]?'已标记学完 ✅':'已取消标记');
