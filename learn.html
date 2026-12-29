@@ -58,6 +58,7 @@
   .cut{margin:0;padding:8px 10px 10px;background:#fffaf0;border-top:1px dashed #e0c58a;}
   .cut .cut-t{font-size:12.5px;color:#8a5a00;margin-bottom:6px;}
   .cut img{display:block;max-width:100%;height:auto;border-radius:8px;border:1px solid #ecd9ab;margin:6px 0;}
+  .cut .cuttext{font-family:Consolas,"Microsoft YaHei",monospace;font-size:16.5px;background:#fff;border:1px solid #ecd9ab;border-radius:8px;padding:6px 10px;margin:5px 0;white-space:pre-wrap;}
   .pptend{font-size:13px;color:var(--muted);text-align:center;padding:4px;}
   .kbody h4{font-size:17px;color:#0f4c75;margin:16px 0 5px;padding-left:8px;border-left:4px solid #2e86c1;}
   .kbody p{margin:8px 0;}
@@ -154,7 +155,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="bank.js?v=433"></script>
-<script src="src/slide_meta.js?v=1"></script>
+<script src="src/slide_meta.js?v=2"></script>
 <script src="src/ans_imgs.js?v=1"></script>
 <script src="src/q2sec.js?v=1"></script>
 <script src="src/learn_a.js?v=7"></script>
@@ -332,15 +333,16 @@
     var titles=(window.SLIDE_TITLES||{}), cuts=(window.SLIDE_CUTS||{});
     if (sec.ppt && sec.ppt.deck){
       var dk=sec.ppt.deck, a=sec.ppt.a, b=sec.ppt.b;
-      var tt=titles[dk]||{}, cc=cuts[dk]||{};
+      var tt=titles[dk]||{}, cc=cuts[dk]||{}, ctt=(window.SLIDE_CUTTEXT||{})[dk]||{};
       var h='<div class="card pptcard" id="pptcard"><div class="ppt-head"><b>📺 本节对应的整段 PPT（上下滑动逐页看）</b><span>共 '+(b-a+1)+' 页 · 第 '+a+'–'+b+' 页 · 上下滑动逐页看（点图片可全屏放大）</span><a class="inlinejump" id="btnJumpInline">↓ 跳到文字精讲</a></div><div class="pptscroll">';
       for(var n=a;n<=b;n++){
         var title=tt[String(n)]||('第 '+n+' 页');
-        var cutList=cc[String(n)]||[];
+        var cutList=cc[String(n)]||[], cutTxt=ctt[String(n)]||[];
         h+='<figure class="pptslide"><div class="cap"><b>P'+n+'</b><span>'+esc(title)+'</span></div>';
         h+='<img loading="lazy" src="img/slides/'+dk+'_p'+n+'.jpg" alt="P'+n+'">';
-        if(cutList.length){
-          h+='<div class="cut"><div class="cut-t">🔧 本页已去遮挡：原来盖在文字上的 '+cutList.length+' 张截图已移到这里，文字可正常阅读：</div>';
+        if(cutList.length || cutTxt.length){
+          h+='<div class="cut"><div class="cut-t">🔧 本页已去遮挡：原来盖住文字的 '+(cutList.length?'截图':'文本框')+'已移到下方，正文可正常阅读：</div>';
+          cutTxt.forEach(function(t){ h+='<div class="cuttext">'+esc(t)+'</div>'; });
           cutList.forEach(function(u){ h+='<img loading="lazy" src="'+u+'" alt="原页截图">'; });
           h+='</div>';
         }
