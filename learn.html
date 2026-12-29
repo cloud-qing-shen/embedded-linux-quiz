@@ -157,9 +157,9 @@
 <script src="bank.js?v=433"></script>
 <script src="src/slide_meta.js?v=4"></script>
 <script src="src/ans_imgs.js?v=1"></script>
-<script src="src/q2sec.js?v=1"></script>
+<script src="src/q2sec.js?v=2"></script>
 <script src="src/learn_a.js?v=7"></script>
-<script src="src/learn_b.js?v=7"></script>
+<script src="src/learn_b.js?v=8"></script>
 <script>
 (function(){
   'use strict';
@@ -205,6 +205,35 @@
   BANK.forEach(function(q){ if(q.type==='short'||q.type==='op'){ var sid=(window.Q2SEC||{})[q.id]; if(sid){ (SEC_SUBJ[sid]=SEC_SUBJ[sid]||[]).push(q.id); } } });
   function totalTestCount(sid){ return (SEC_OBJ[sid]||[]).length + (SEC_SUBJ[sid]||[]).length; }
 
+  /* 学后自测题按课件页码从小到大排：读题目出处里本套课件的页码，优先取落在本节 PPT 页码范围里的页；
+     引用《总结复习》/跨节的题排在最后。⚡快速测仍随机抽题 */
+  var SEC_DECK={}; LEARN.forEach(function(ch){ ch.sections.forEach(function(s){ if(s.ppt) SEC_DECK[s.id]=s.ppt; }); });
+  function stPageOf(q, secPpt){
+    var deck=secPpt.deck, src=String((q&&q.src)||''), key={ch1:'第1章', ch3:'第3章', ch4:'第4章', ch5:'第5章'}[deck];
+    var parts=src.split(/(《[^》]*》)/), nums=[];
+    for(var i=0;i<parts.length;i++){
+      if(parts[i].charAt(0)!=='《') continue;
+      var name=parts[i], rest=parts[i+1]||'', hit=false;
+      if(deck==='ch2') hit=(name.indexOf('第2章')>=0 && name.indexOf('V2')>=0);
+      else if(deck==='ch2old') hit=(name.indexOf('第2章')>=0 && name.indexOf('V2')<0);
+      else if(key) hit=name.indexOf(key)>=0;
+      if(hit){
+        var re=/P(\d+)(?:\s*[–—−~\-]\s*P?(\d+))?/g, m;
+        while((m=re.exec(rest))){ var a=parseInt(m[1],10), b=m[2]?parseInt(m[2],10):a; if(b<a) b=a; for(var k=a;k<=b && k-a<300;k++) nums.push(k); }
+      }
+    }
+    if(!nums.length) return 999999;
+    var inr=nums.filter(function(n){ return n>=secPpt.a && n<=secPpt.b; });
+    if(inr.length) return Math.min.apply(null,inr);
+    return 100000+Math.min.apply(null,nums);
+  }
+  function sortByStPage(arr, secId){
+    var ppt=SEC_DECK[secId]; if(!ppt) return arr.slice();
+    return arr.map(function(q,i){ return {q:q, i:i, p:stPageOf(q,ppt)}; })
+      .sort(function(a,b){ return a.p-b.p || a.i-b.i; })
+      .map(function(x){ return x.q; });
+  }
+
   function renderSide(activeId, filter){
     var f=(filter||'').trim().toLowerCase();
     var h='<input class="search" id="searchBox" placeholder="🔍 搜索知识点（标题/笔记）" value="'+esc(filter||'')+'">';
@@ -242,7 +271,7 @@
     var qs;
     if(onlyIds) qs=onlyIds.map(qById).filter(Boolean);
     else if(mode==='quick') qs=shuffle(objs.slice()).slice(0,Math.min(4, objs.length));
-    else qs=shuffle(objs.slice()).concat(shuffle(subs.slice()));
+    else qs=sortByStPage(objs,secId).concat(sortByStPage(subs,secId));
     ST={secId:secId, qs:qs, i:0, right:0, wrong:[], state:null, revealed:false, orders:{}, mode:(onlyIds?'wrong':(mode||'full'))};
   }
   function renderTestBox(){
@@ -263,7 +292,7 @@
       return h;
     }
     var q=ST.qs[ST.i];
-    var modeTxt = ST.mode==='quick' ? '（快速测 4 题）' : (ST.mode==='wrong' ? '（重测错题）' : '（覆盖本节全部考点：选择/判断 '+objN+' 题 + 简答/操作 '+subN+' 题）');
+    var modeTxt = ST.mode==='quick' ? '（快速测 4 题）' : (ST.mode==='wrong' ? '（重测错题）' : '（按课件页码顺序，覆盖本节全部考点：选择/判断 '+objN+' 题 + 简答/操作 '+subN+' 题）');
     var h='<div class="quizbox"><h3>🎯 学后自测 '+modeTxt+'</h3><div class="quizsub">第 '+(ST.i+1)+' / '+ST.qs.length+' 题 · 已答对 '+ST.right+' 题</div>';
     h+='<div class="q"><span class="qtype2">'+({single:'单选',tf:'判断',short:'简答/分析',op:'操作题'})[q.type]+'</span>'+esc(q.q)+'</div>';
     if(q.code) h+='<pre style="background:#0f2233;color:#e7eff7;border-radius:9px;padding:9px 11px;overflow-x:auto;font-size:12.5px;white-space:pre;">'+esc(q.code)+'</pre>';
