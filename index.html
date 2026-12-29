@@ -136,7 +136,7 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand">嵌入式Linux 期末习题网 <span class="who">按章节 · 226 题 · 每题带考点出处</span></div>
+  <div class="brand">嵌入式Linux 期末习题网 <span class="who">按章节 · 420 题 · 每题带考点出处</span><a href="learn.html" style="margin-left:8px;color:#fff;text-decoration:none;font-size:13.5px;background:rgba(255,255,255,.18);padding:4px 11px;border-radius:999px;font-weight:500">📚 知识点学习（含 PPT/实验截图）→</a></div>
   <nav class="tabs" id="tabs"></nav>
 </header>
 <main id="main"></main>
@@ -203,6 +203,7 @@
     var byType = {single:0,tf:0,short:0,op:0}; BANK.forEach(function(q){ byType[q.type]=(byType[q.type]||0)+1; });
 
     var h = '<div class="card">'
+      + '<div class="row" style="margin-bottom:4px"><a class="btn small" href="learn.html" style="text-decoration:none">📚 先去知识点学习页（讲解+截图+学一点考一点）</a></div>'
       + '<h1>按章节刷题 · 每题都有考点出处</h1>'
       + '<p class="lead">题库共 '+total+' 题（单选 '+byType.single+' · 判断 '+byType.tf+' · 简答/分析 '+byType.short+' · 操作 '+byType.op+'）：覆盖《总结复习》全部考点、《模拟题》13 题原卷、《习题讲解》实验一/二原题。每道题解析后附「考点出处：哪个 PPT 第几页」。进度保存在本机。</p>'
       + '<div class="stats">'
@@ -469,6 +470,17 @@
   }
 
   renderHome();
+  function applyHash(){
+    var m = /#ch=([a-z0-9]+)/.exec(location.hash || '');
+    if (!m) return;
+    var ch = m[1], ok = false;
+    CHAPTERS.forEach(function(c){ if (c.id === ch) ok = true; });
+    if (!ok) return;
+    if (ch === 'all') startSession('all', {order:'random', sub:'all', type:'all', onlyWrong:false});
+    else startSession(ch, {order:'seq', sub:'all', type:'all', onlyWrong:false});
+  }
+  window.addEventListener('hashchange', applyHash);
+  applyHash();
 })();
 </script>
 </body>
