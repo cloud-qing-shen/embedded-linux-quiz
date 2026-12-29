@@ -14,7 +14,7 @@
   .brandrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
   .brand{font-weight:700;font-size:18px;}
   .brand .who{font-weight:400;font-size:12px;opacity:.8;margin-left:6px;}
-  .navlinks{margin-left:auto;display:flex;gap:6px;}
+  .navlinks{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
   .navlinks a{color:#fff;text-decoration:none;font-size:13.5px;background:rgba(255,255,255,.16);padding:6px 11px;border-radius:999px;white-space:nowrap;}
   .navlinks a.active{background:#fff;color:var(--blue);font-weight:700;}
   .layout{max-width:1180px;margin:0 auto;display:flex;gap:14px;padding:12px;}
@@ -102,7 +102,8 @@
   .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;}
   .pager{display:flex;justify-content:space-between;margin-top:12px;}
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(20,30,40,.86);color:#fff;padding:8px 15px;border-radius:999px;font-size:14px;z-index:120;display:none;}
-  #btnBackQuiz{left:12px;right:auto;background:#eaf7ee;color:#0b6b3a;border:1.5px solid #9fd3b0;display:none;font-weight:700;}
+  .navlinks a.backlink{background:#eaf7ee;color:#0b6334;font-weight:700;}
+  .inlinejump{font-size:13px;color:#1b4f72;text-decoration:underline;cursor:pointer;margin-left:auto;}
   .jump{position:fixed;right:16px;bottom:18px;z-index:40;background:#1b4f72;color:#fff;border:none;border-radius:999px;padding:10px 14px;font-size:13.5px;box-shadow:0 3px 12px rgba(0,0,0,.25);cursor:pointer;}
   .notes-page .group{margin-bottom:14px;}
   .notes-page h2{font-size:18px;color:var(--blue);margin:14px 0 6px;}
@@ -138,6 +139,7 @@
   <div class="brandrow">
     <div class="brand">嵌入式Linux 从零学习<span class="who">重点考什么 → 整段PPT逐页滑 → 精讲代码 → 手写笔记 → 学后自测</span></div>
     <div class="navlinks">
+      <a href="index.html" id="navBackQuiz" class="backlink">← 返回刷题</a>
       <a href="learn.html" class="active">📚 知识学习</a>
       <a href="index.html">✍️ 刷题练习</a>
       <a href="#notes">🖊 手写笔记清单</a>
@@ -148,8 +150,6 @@
   <aside id="side"></aside>
   <main class="content" id="main"></main>
 </div>
-<button class="jump" id="btnJump" title="跳到本页文字精讲">↓ 精讲</button>
-<a class="jump" id="btnBackQuiz" href="index.html">← 返回继续答题</a>
 <div class="lbx" id="lbx"><button class="close" id="lbxClose">关闭 ✕</button><img id="lbxImg" alt=""><div class="cap" id="lbxCap"></div><div class="nav"><button id="lbxPrev">← 上一张</button><span id="lbxCnt"></span><button id="lbxNext">下一张 →</button></div></div>
 <div class="toast" id="toast"></div>
 
@@ -309,7 +309,7 @@
     if (sec.ppt && sec.ppt.deck){
       var dk=sec.ppt.deck, a=sec.ppt.a, b=sec.ppt.b;
       var tt=titles[dk]||{}, cc=cuts[dk]||{};
-      var h='<div class="card pptcard" id="pptcard"><div class="ppt-head"><b>📺 本节对应的整段 PPT（上下滑动逐页看）</b><span>共 '+(b-a+1)+' 页 · 第 '+a+'–'+b+' 页 · 上下滑动逐页看（点图片可全屏放大）</span></div><div class="pptscroll">';
+      var h='<div class="card pptcard" id="pptcard"><div class="ppt-head"><b>📺 本节对应的整段 PPT（上下滑动逐页看）</b><span>共 '+(b-a+1)+' 页 · 第 '+a+'–'+b+' 页 · 上下滑动逐页看（点图片可全屏放大）</span><a class="inlinejump" id="btnJumpInline">↓ 跳到文字精讲</a></div><div class="pptscroll">';
       for(var n=a;n<=b;n++){
         var title=tt[String(n)]||('第 '+n+' 页');
         var cutList=cc[String(n)]||[];
@@ -435,19 +435,21 @@
     if($('lbx').style.display==='flex'){ if(e.key==='Escape') $('lbx').style.display='none'; if(e.key==='ArrowLeft') $('lbxPrev').click(); if(e.key==='ArrowRight') $('lbxNext').click(); }
   });
 
-  function getBackHref(){ try{ return sessionStorage.getItem('learn_back') || ''; }catch(e){ return ''; } }
+  function getBackHref(){
+    try{ return sessionStorage.getItem('learn_back') || localStorage.getItem('emb_quiz_back') || ''; }catch(e){ return ''; }
+  }
   function syncBackBtn(){
-    var b=getBackHref(), el=$('btnBackQuiz');
+    var b=getBackHref(), el=$('navBackQuiz');
     if(!el) return;
-    if(b){ el.href='index.html#'+b; el.style.display='inline-flex'; }
-    else el.style.display='none';
+    if(b){ el.href='index.html#'+b; el.textContent='← 返回继续答题'; }
+    else { el.href='index.html'; el.textContent='← 返回刷题'; }
   }
   function route(){
     var raw=location.hash||'';
     if(raw==='#notes'){ syncBackBtn(); renderNotesPage(); return; }
     var m=/^#sec=([a-z0-9-]+)(?:&back=(.+))?$/.exec(raw);
     if(m){
-      if(m[2]){ try{ sessionStorage.setItem('learn_back', decodeURIComponent(m[2])); }catch(e){} }
+      if(m[2]){ var bk=decodeURIComponent(m[2]); try{ sessionStorage.setItem('learn_back', bk); localStorage.setItem('emb_quiz_back', bk); }catch(e){} }
       syncBackBtn();
       renderSection(m[1]); return;
     }
@@ -455,7 +457,7 @@
     renderSection(store.last || flat[0].sec.id);
   }
   window.addEventListener('hashchange', route);
-  $('btnJump').onclick=function(){ var el=$('detailcard'); if(el) el.scrollIntoView({behavior:'smooth'}); };
+  document.addEventListener('click', function(e){ if(e.target && e.target.id==='btnJumpInline'){ var el=$('detailcard'); if(el) el.scrollIntoView({behavior:'smooth'}); } });
   route();
 })();
 </script>
