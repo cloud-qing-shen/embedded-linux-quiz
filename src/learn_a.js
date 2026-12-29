@@ -18,7 +18,7 @@ window.LEARN = [
    exam:'单选：给层名问职责 / 给职责问层。也常与第3章 BootLoader→Kernel→RootFS→应用 四层对比着考。',
    slides:[['ch1_p19','第1章 P19：硬件+软件层次框图'],['ch1_p20','第1章 P20：嵌入式软件体系四层']],
    notes:['四层从下到上：驱动层 → 操作系统层 → 中间件层 → 应用层。','驱动层直接与硬件打交道；操作系统层管资源分配调度并发；中间件层代表：MySQL、TCP/IP、GUI。'],
-   quiz:{ids:["c1-05", "c1-06", "c1b-02", "c1b-03", "c1b-04"],n:4} },
+   quiz:{ids:["c1-05","c1-06","c1b-02","c1b-03","c1b-04","c6-20"],n:4} },
  { id:'c1-3', ppt:{deck:'ch1',a:13,b:18}, title:'1.3 发展简史（五个阶段）',
    lead:'按“年代—标志产品/系统”成对记，考试就考配对。',
    html:'<h4>五阶段时间线</h4><ol><li><b>萌芽阶段（20 世纪 70 年代）</b>——<b>Intel 4004</b>：1971 年诞生，世界首款商用微处理器（4 位、约 740kHz），最初为日本 Busicom 计算器设计。它是嵌入式/微处理器的原点。</li><li><b>发展阶段（80 年代）</b>——<b>Atari 2600</b>：家用游戏机，卡带可换，让嵌入式技术进入大众消费电子。</li><li><b>成熟阶段（90 年代）</b>——<b>VxWorks</b>：1987 年 Wind River 发布的商用硬实时操作系统，中断延迟极低、高可靠，用于波音飞机、火星探测器、工业自动化。</li><li><b>网络阶段（21 世纪初）</b>——<b>Linux 与 QNX</b>：Linux 开源生态适配网络硬件（路由器/网关/监控），QNX 微内核毫秒级响应用于汽车电子。</li><li><b>智能阶段（2010 年至今）</b>——AI 赋能：NPU/GPU 成端侧标配，TensorFlow Lite/PyTorch Mobile 把模型搬上终端，Face ID、Siri、特斯拉 FSD 等落地。</li></ol>',
@@ -36,7 +36,7 @@ window.LEARN = [
    exam:'单选常问“跑 Linux/Android 用哪类”“DSP 代表芯片”，判断题如“RISC-V 是 CISC”。',
    slides:[['ch1_p22','第1章 P22：CISC vs RISC'],['ch1_p23','第1章 P23：MCU/MPU/DSP/SoC 四类'],['ch1_p28','第1章 P28：4 位到 64 位'],['ch1_p29','第1章 P29：x86/ARM/RISC-V'],['ch1_p30','第1章 P30：选型原则（MMU）']],
    notes:['CISC=x86（Intel/AMD）；RISC=ARM、RISC-V（开源模块化）。','MCU 单片机/实时控制；MPU 跑 Linux；DSP 算信号；SoC 单芯片全集成。','位数：4 位 4004 → 8 位 8051 → 32 位主流 → 64 位高端。','选型：带 MMU（ARM720T 以上）+ 主频 + 存储容量 + 片内外设。'],
-   quiz:{ids:["c1-08", "c1-09", "c1-10", "c1-11", "c1-12", "c1-13", "c1b-10", "c1b-13", "c1b-14", "c1b-15", "c1b-20"],n:4} },
+   quiz:{ids:["c1-08","c1-09","c1-10","c1-11","c1-12","c1-13","c1b-10","c1b-13","c1b-14","c1b-15","c1b-20","c1b-11","c1b-12"],n:4} },
  { id:'c1-5', ppt:{deck:'ch1',a:31,b:60}, title:'1.5 嵌入式操作系统与趋势',
    lead:'OS 五大管理功能 + 常见嵌入式 OS 的“人设” + 四个趋势词。',
    html:'<h4>① 操作系统是什么</h4><p>操作系统是管理计算机硬件与软件资源的程序，同时是计算机系统的内核。五大管理功能：<b>进程与处理机管理、作业管理、存储管理、设备管理、文件管理</b>。</p><p>分类：按源码开放程度分 开源（Linux、Chrome OS）/ 不开源（Windows、Mac OS）；按硬件结构分 网络操作系统（Netware、Windows NT、OS/2 warp）、分布式系统（Amoeba）、多媒体系统（Amiga）等。</p><h4>② Unix/Linux 家族</h4><ul><li><b>Unix：</b>1969 年贝尔实验室，Ken Thompson 与 Dennis Ritchie（C 语言之父）用“周末项目”写出的操作系统鼻祖；分商业版 System V（Solaris、AIX、HP-UX）与开源版 BSD（FreeBSD）。</li><li><b>Linux：</b>1991 年芬兰赫尔辛基大学生 Linus Torvalds 发布，继承 Unix 设计思想；吉祥物企鹅 Tux。</li><li><b>macOS：</b>血统是 Unix→BSD→NeXTSTEP（1997 乔布斯回归带来）→融合 FreeBSD 与苹果图形界面演化而来。</li></ul><h4>③ 常见嵌入式 OS</h4><ul><li><b>Linux：</b>①开放源码 ②内核小、效率高、更新快 ③适用于多种 CPU 和硬件平台 ④支持 TCP/IP，适合信息家电 ⑤使用广泛。Android、OpenHarmony 都基于 Linux 内核（鸿蒙为 Linux + 自研微内核）。</li><li><b>FreeRTOS：</b>轻量级实时操作系统，免费开源、资源要求极低，适合单片机/物联网/智能家居。</li><li><b>VxWorks：</b>高性能硬实时，Wind River，航天军工工业控制的“特种兵”。</li><li><b>QNX：</b>微内核、毫秒级响应、零故障率稳定性，用于汽车电子、高端工控。</li></ul><h4>④ 发展趋势与应用</h4><p><b>趋势：</b>Edge AI（AI 与物联网深度融合）、安全成为设计起点、存算一体、RISC-V 快速发展。<b>应用：</b>汽车电子、工业自动化、智能家居、医疗设备。</p>',
@@ -45,7 +45,7 @@ window.LEARN = [
    exam:'单选：OS 管理功能挑错、嵌入式 OS 与特点配对；判断：Unix/Linux 年份人物、是否开源。',
    slides:[['ch1_p31','第1章 P31：OS 概念与分类'],['ch1_p34','第1章 P34：Unix 1969'],['ch1_p36','第1章 P36：Linux 1991'],['ch1_p38','第1章 P38：FreeRTOS 与 VxWorks'],['ch1_p39','第1章 P39：Android 与 OpenHarmony'],['ch1_p47','第1章 P47：Edge AI 趋势'],['ch1_p51','第1章 P51：应用领域']],
    notes:['OS 五大管理：进程与处理机、作业、存储、设备、文件。','Unix 1969（贝尔实验室，Ken Thompson & Dennis Ritchie）→ Linux 1991（Linus）；macOS 祖先 NeXTSTEP/BSD。','VxWorks 硬实时航天；FreeRTOS 轻量单片机；QNX 微内核汽车；Android/鸿蒙 基于 Linux 内核。','趋势四词：Edge AI、安全、存算一体、RISC-V；应用：汽车、工控、家居、医疗。'],
-   quiz:{ids:["c1-01", "c1-14", "c1-15", "c1-16", "c1-17", "c1b-16", "c1b-17", "c1b-18"],n:4} }
+   quiz:{ids:["c1-01","c1-14","c1-15","c1-16","c1-17","c1b-16","c1b-17","c1b-18","mock-01"],n:4} }
 ]},
 { id:'c2a', name:'第2章·上 命令与开发工具', sections:[
  { id:'c2a-1', ppt:{deck:'ch2',a:1,b:22}, title:'2.1 用户、权限与系统命令（su / sudo / adduser / mount…）',
@@ -57,7 +57,7 @@ window.LEARN = [
    exam:'基本操作题：建用户+密码+加入 sudo、挂载光驱/卸载、ping 学校网站；选择/判断：root 提示符 #、adduser 与 useradd 区别。',
    slides:[['ch2_p8','第2章V2 P8：终端提示符'],['ch2_p11','第2章V2 P11：su'],['ch2_p13','第2章V2 P13：sudo'],['ch2_p14','第2章V2 P14：adduser'],['ch2_p15','第2章V2 P15：adduser/useradd 容易踩坑'],['ch2_p21','第2章V2 P21：mount 挂载']],
    notes:['提示符：root #，普通用户 $；su - 用户名 才是登录式切换（进家目录）。','adduser 交互建家目录；useradd 默认不建家目录不设密码（-m -s /bin/bash 再 passwd）。','usermod -aG sudo 用户名（漏 -a 丢组）；改 sudoers 用 visudo，改完 visudo -c 校验。','mount 先建挂载点：mount -t 类型 设备 挂载点；umount 卸载；free 内存 df 磁盘。'],
-   quiz:{ids:["c2a-01", "c2a-02", "c2a-05", "c2a-06", "c2a-07", "c2a-08", "c2a-09", "c2a-10", "c2a-11", "c2a-12", "c2a-13", "c2a-14", "c2a-15", "c2a-23", "c2a2-01", "c2a2-10"],n:4} },
+   quiz:{ids:["c2a-01","c2a-02","c2a-05","c2a-06","c2a-07","c2a-08","c2a-09","c2a-10","c2a-11","c2a-12","c2a-13","c2a-14","c2a-15","c2a-23","c2a2-01","c2a2-10","mock-02","mock-03","mock-07","mock-10"],n:4} },
  { id:'c2a-2', ppt:{deck:'ch2',a:23,b:43}, title:'2.2 文件目录命令与权限（ls / chmod / tar / 重定向）',
    lead:'基本操作题的主战场：目录、vi、权限 764、复制拷贝、挂载前建目录——命令必须会写。',
    html:'<h4>① 目录与文件</h4><ul><li><b>cd</b>：<code>cd</code>/<code>cd ~</code> 回家目录、<code>cd 24130073</code> 进目录、<code>cd ..</code> 上级、<code>pwd</code> 显示当前完整路径。</li><li><b>ls</b>：-a 显示隐藏文件（<b>. 开头</b>）、-l 详情、-t 按时间、-A 含隐藏但不列 . 和 ..、-R 递归。<code>ls -l</code> 七列：类型+权限｜链接数｜属主｜属组｜大小｜修改时间｜名字。</li><li><b>touch</b> hello.txt 建空文件（存在则更新时间戳）；<b>mkdir</b> 建目录（<code>-p</code> 递归建多级 a/b/c）；<b>cat</b> 看内容（-n 加行号、-b 空行不编号、-s 压缩空行）；<b>cp</b> 复制（-r/-R 递归复制目录、-p 保留属性、-i 询问、-f 强制）；<b>mv</b> 移动/改名（目标是目录=移动，目标不存在=改名）；<b>rm</b> 删除（-r 目录、-f 强制、-i 询问；<b>rm -rf / 是删库</b>）。</li><li><b>ln</b>：<code>ln -s 老文件 新名</code> 软链接（快捷方式，ls -l 显示 新名-&gt;老文件，删原文件失效）；不加 -s 是硬链接（同一数据另一个名字）。</li><li><b>grep</b> 文本搜索（<code>grep -n syq /etc/sudoers</code>）。</li></ul><h4>② 权限 chmod（必考计算）</h4><p>三组：属主 u / 同组 g / 其他人 o；权值 <b>r=4、w=2、x=1、-=0</b>（目录的 x 表示能否进入）。类型位：<b>d 目录、- 普通文件、l 符号链接、c 字符设备、b 块设备、p 管道、s 套接字</b>。</p><ul><li><code>chmod 764 hello.c</code>：7=rwx 6=rw- 4=r-- → <b>-rwxrw-r--</b>（原 -rw-rw-r-- 是 664）。</li><li>rw-r--r-- = <b>644</b>；所有用户读写执行 = <b>777</b>（或 chmod a=rwx）；只有属主 rwx = 700。</li><li>符号法：<code>chmod u=rwx,g=rw,o=r hello.c</code> 等价 764；<code>chmod u+x</code>、<code>chmod o-r</code>、<code>chmod -R 755 dir</code>。</li></ul><h4>③ 打包压缩</h4><ul><li><b>zip/unzip</b> 只管 .zip：<code>zip -r 包.zip 目录</code>、<code>unzip 包.zip -d test02</code>。</li><li><b>tar</b>：-c 创建、-x 解包、-t 查看、-f 指定文件名（放最后）、-v 过程、<b>-j bzip2(.bz2)</b>、<b>-z gzip(.gz)</b>、-C 切目录。<code>tar -cjvf testbz2.tar.bz2 testbz2</code>；解 <code>tar -xjvf 包</code>/<code>-xzvf 包</code>；只看 <code>tar -tvf 包</code>。⚠️ <code>tar -cvf</code> 只是打包没压缩。</li></ul><h4>④ 重定向、管道与帮助</h4><ul><li><code>命令 &gt; 文件</code> 覆盖输出；<code>&gt;&gt;</code> 追加；<code>&lt;</code> 输入重定向；<code>2&gt;</code> 错误输出。</li><li><b>管道 |</b>：前命令输出作后命令输入：<code>cat sample.txt | grep "High" | wc -l</code>（先 cat 内容 → grep 筛含 High 的行 → wc -l 数行数）。</li><li><code>ls --help</code> 简用；<code>man ls</code> 完整手册（q 退出、/查找）；Tab 补齐。</li></ul>',
@@ -67,7 +67,7 @@ window.LEARN = [
    exam:'单选：权限换算、ls -l 类型位、tar 选项；操作题：mkdir/vi/chmod/cp/挂载 全套。',
    slides:[['ch2_p24','第2章V2 P24：ls'],['ch2_p31','第2章V2 P31：chmod'],['ch2_p33','第2章V2 P33：二进制/八进制权限'],['ch2_p38','第2章V2 P38：tar'],['ch2_p41','第2章V2 P41：管道 |']],
    notes:['ls -l 七列：类型权限｜链接数｜属主｜属组｜大小｜时间｜名字；. 开头是隐藏文件。','r=4 w=2 x=1，764=rwxrw-r--；644=rw-r--r--；777=所有用户 rwx。','d 目录、- 普通文件、l 链接、c/b 设备、p 管道；属主本人或 root 可 chmod。','tar -cjvf 打 bz2、-xzvf 解 gz、-f 放最后；> 覆盖、>> 追加、| 管道。'],
-   quiz:{ids:["c2a-03", "c2a-04", "c2a-16", "c2a-17", "c2a-18", "c2a-19", "c2a-20", "c2a-21", "c2a-22", "c2a-24", "c2a-25", "c2a2-02", "c2a2-03", "c2a2-04", "c2a2-05", "c2a2-06", "c2a2-07", "c2a2-08", "c2a2-09", "c2a2-11", "c2a2-12", "c2a2-32", "c2a2-33"],n:4} },
+   quiz:{ids:["c2a-03","c2a-04","c2a-16","c2a-17","c2a-18","c2a-19","c2a-20","c2a-21","c2a-22","c2a-24","c2a-25","c2a2-02","c2a2-03","c2a2-04","c2a2-05","c2a2-06","c2a2-07","c2a2-08","c2a2-09","c2a2-11","c2a2-12","c2a2-32","c2a2-33","mock-04","mock-06","mock-08","mock-09"],n:4} },
  { id:'c2a-3', ppt:{deck:'ch2',a:44,b:51}, title:'2.3 Vi 编辑器三种模式',
    lead:'vi 是全球命令都记在“命令模式”里：先弄清楚自己在哪个模式，再按键。',
    html:'<h4>三种模式怎么切换</h4><p><b>命令模式（默认进入）</b> —按 i/a/o 等→ <b>插入模式</b> —按 Esc→ 命令模式 —按 <b>:</b>→ <b>末行模式</b> —回车执行或 Esc 返回→ 命令模式。</p><ul><li><b>进入插入：</b>i 光标前；a 光标后；o 下一行新开；I 行首；A 行尾；O 上方新行。⚠️ <b>e 不能进入插入模式</b>（e 是跳到词尾）。</li><li><b>命令模式：</b>x 删光标字符、X 删前一个字符、<b>dd 删整行</b>、D 删到行尾、<b>yy 复制当前行</b>（nyy 复制 n 行）、p 粘贴到后面 / P 粘贴到前面、r 替换一字符、R 连续替换、u 撤销、<b>/pattern 向下搜索</b>（?pattern 向上）、n 同向重复、N 反向、0 行首、$ 行尾、nG 第 n 行、h j k l 左 下 上 右。</li><li><b>末行模式：</b>:w 保存、:q 退出、:wq 保存退出、:q! 强制不保存退出、:wq! 强制保存退出、:set nu 显示行号/:set nonu 取消、:s/旧/新/ 替换行内首个、:s/旧/新/g 替行内全部、:n 下一个文件、:e file2 编辑指定文件。</li></ul><p>实验一用法：<code>vi hello.c</code> → 按 i → 输代码 → Esc → 输入 :wq 回车 → <code>cat hello.c</code> 查看。</p>',
@@ -77,7 +77,7 @@ window.LEARN = [
    exam:'模拟题第5题：问哪个键无法进入编辑模式（e）；也可能考 dd/yy/p、:wq/:q!/:set nu。',
    slides:[['ch2_p45','第2章V2 P45：vi 三种模式'],['ch2_p47','第2章V2 P47：插入模式按键 i/a/o'],['ch2_p50','第2章V2 P50：末行模式命令']],
    notes:['vi 三模式：命令 →（i/a/o）→ 插入 →（Esc）→ 命令 →（:）→ 末行。','进插入：i 前、a 后、o 下一行；e 不行。','命令模式：dd 删行、yy 复制行、p 粘贴、/搜索 n 下一个。','末行：:wq 存退、:q! 强退、:set nu 行号、:s/旧/新/g 替换。'],
-   quiz:{ids:["c2a-26", "c2a-27", "c2a-28", "c2a2-23", "c2a2-24", "c2a2-25"],n:4} },
+   quiz:{ids:["c2a-26","c2a-27","c2a-28","c2a2-23","c2a2-24","c2a2-25","mock-05"],n:4} },
  { id:'c2a-4', ppt:{deck:'ch2',a:52,b:62}, title:'2.4 GCC 编译器与 GDB 调试',
    lead:'gcc 就是把 C 源码一步步“翻译 + 链接”成可执行文件的软件；四阶段和选项是选择题常客。',
    html:'<h4>① 编译四阶段</h4><p><b>预处理（-E）</b>：处理 #include/#define，生成 .i → <b>编译（-S）</b>：C 转汇编 .s → <b>汇编（-c）</b>：汇编转机器码 .o 目标文件 → <b>链接</b>：把多个 .o 与库函数（printf 实体在 C 库里）拼成可执行文件。</p><p><b>默认输出名：</b>不加 -o 时生成 <b>a.out</b>；<code>gcc hello.c -o hello</code> 指定输出 hello。</p><h4>② 常用选项</h4><ul><li><code>-o 文件名</code>：指定输出文件名。<b>⚠️ -o 后面紧跟的就是输出文件名</b>：<code>gcc -o hello.c hello</code> 会把 hello.c 当输出、hello 当源文件 → 报“hello: 没有那个文件或目录”。</li><li><code>-c</code>：只预处理、编译、汇编，<b>不链接</b>（生成 .o）。别和 -o 混！</li><li><code>-E</code> 只预处理；<code>-S</code> 只到汇编；<code>-g</code> 加调试信息（GDB 用，文件变大）；<code>-Wall</code> 所有警告（-w 禁警告）；<code>-I 目录</code> 头文件搜索路径；<code>-L 目录</code> 库搜索路径；<code>-O/-O2</code> 优化；<code>-static</code> 静态链接；<code>-shared</code> 共享库；<code>-v</code> 版本。</li></ul><h4>③ 交叉编译相关</h4><p>目标板程序/BootLoader/内核必须用交叉工具链：<b>arm-linux-gcc</b>；<b>arm-linux-objcopy</b> 把 ELF 可执行文件转成二进制 .bin。</p><h4>④ GDB 调试</h4><p>编译加 <code>-g</code> → <code>gdb hello</code> 进入 (gdb) → <b>l</b>(list) 列源码、<b>b main / b 11</b> 设断点、<b>r</b> 运行、<b>c</b>(continue) 运行到下一断点、<b>n</b>(next) 单步、<b>p 变量</b> 打印、<b>q</b> 退出。直接运行不加 gdb 就是 <code>./hello</code>。</p>',
@@ -107,7 +107,7 @@ window.LEARN = [
    exam:'单选：-eq、通配符、$变量含义；分析题：给脚本逐行注释/写输出；操作题：脚本 chmod +x 后 ./ 运行。',
    slides:[['ch2_p76','第2章V2 P76：建立脚本'],['ch2_p80','第2章V2 P80：位置变量'],['ch2_p85','第2章V2 P85：引号'],['ch2_p88','第2章V2 P88：文件测试操作符'],['ch2_p93','第2章V2 P93：函数 testfun']],
    notes:['$0 脚本名、$1 第一个参数、$# 个数、$? 上条命令返回值（0=成功）、$* / $@ 全部参数。','变量赋值等号两边不能有空格；单引号全普通、双引号保留 $ 反引号 \\；反引号执行命令取输出。','test：[ ] 内留空格；-eq 等 -ne 不等；-d 目录 -f 文件 -e 存在 -z 空串。','流程：if…fi、case…esac、for/while/until…done；函数 fun(){ } 用 $1 取参；shift 参数左移。'],
-   quiz:{ids:["c2a-37", "c2a-38", "c2a-39", "c2a-40", "c2a-41", "c2a2-13", "c2a2-14", "c2a2-15", "c2a2-16", "c2a2-17", "c2a2-18", "c2a2-19", "c2a2-20", "c2a2-21", "c2a2-22", "c2a2-34", "c2a2-35"],n:4} }
+   quiz:{ids:["c2a-37","c2a-38","c2a-39","c2a-40","c2a-41","c2a2-13","c2a2-14","c2a2-15","c2a2-16","c2a2-17","c2a2-18","c2a2-19","c2a2-20","c2a2-21","c2a2-22","c2a2-34","c2a2-35","mock-11"],n:4} }
 ]},
 { id:'c2b', name:'第2章·下 进程、IPC 与多线程', sections:[
  { id:'c2b-1', ppt:{deck:'ch2old',a:91,b:94}, title:'2.7 进程概念、标识与状态',
