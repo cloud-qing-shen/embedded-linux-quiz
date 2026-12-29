@@ -45,7 +45,7 @@ window.LEARN = [
    exam:'单选：OS 管理功能挑错、嵌入式 OS 与特点配对；判断：Unix/Linux 年份人物、是否开源。',
    slides:[['ch1_p31','第1章 P31：OS 概念与分类'],['ch1_p34','第1章 P34：Unix 1969'],['ch1_p36','第1章 P36：Linux 1991'],['ch1_p38','第1章 P38：FreeRTOS 与 VxWorks'],['ch1_p39','第1章 P39：Android 与 OpenHarmony'],['ch1_p47','第1章 P47：Edge AI 趋势'],['ch1_p51','第1章 P51：应用领域']],
    notes:['OS 五大管理：进程与处理机、作业、存储、设备、文件。','Unix 1969（贝尔实验室，Ken Thompson & Dennis Ritchie）→ Linux 1991（Linus）；macOS 祖先 NeXTSTEP/BSD。','VxWorks 硬实时航天；FreeRTOS 轻量单片机；QNX 微内核汽车；Android/鸿蒙 基于 Linux 内核。','趋势四词：Edge AI、安全、存算一体、RISC-V；应用：汽车、工控、家居、医疗。'],
-   quiz:{ids:["c1-01","c1-14","c1-15","c1-16","c1-17","c1b-16","c1b-17","c1b-18","mock-01"],n:4} }
+   quiz:{ids:["c1-01", "c1-14", "c1-15", "c1-16", "c1-17", "c1b-16", "c1b-17", "c1b-18", "mock-01", "c1b-25", "c1b-26", "c1b-27"],n:4} }
 ]},
 { id:'c2a', name:'第2章·上 命令与开发工具', sections:[
  { id:'c2a-1', ppt:{deck:'ch2',a:1,b:22}, title:'2.1 用户、权限与系统命令（su / sudo / adduser / mount…）',
@@ -107,7 +107,7 @@ window.LEARN = [
    exam:'单选：-eq、通配符、$变量含义；分析题：给脚本逐行注释/写输出；操作题：脚本 chmod +x 后 ./ 运行。',
    slides:[['ch2_p76','第2章V2 P76：建立脚本'],['ch2_p80','第2章V2 P80：位置变量'],['ch2_p85','第2章V2 P85：引号'],['ch2_p88','第2章V2 P88：文件测试操作符'],['ch2_p93','第2章V2 P93：函数 testfun']],
    notes:['$0 脚本名、$1 第一个参数、$# 个数、$? 上条命令返回值（0=成功）、$* / $@ 全部参数。','变量赋值等号两边不能有空格；单引号全普通、双引号保留 $ 反引号 \\；反引号执行命令取输出。','test：[ ] 内留空格；-eq 等 -ne 不等；-d 目录 -f 文件 -e 存在 -z 空串。','流程：if…fi、case…esac、for/while/until…done；函数 fun(){ } 用 $1 取参；shift 参数左移。'],
-   quiz:{ids:["c2a-37","c2a-38","c2a-39","c2a-40","c2a-41","c2a2-13","c2a2-14","c2a2-15","c2a2-16","c2a2-17","c2a2-18","c2a2-19","c2a2-20","c2a2-21","c2a2-22","c2a2-34","c2a2-35","mock-11"],n:4} }
+   quiz:{ids:["c2a-37", "c2a-38", "c2a-39", "c2a-40", "c2a-41", "c2a2-13", "c2a2-14", "c2a2-15", "c2a2-16", "c2a2-17", "c2a2-18", "c2a2-19", "c2a2-20", "c2a2-21", "c2a2-22", "c2a2-34", "c2a2-35", "mock-11", "c2a2-41"],n:4} }
 ]},
 { id:'c2b', name:'第2章·下 进程、IPC 与多线程', sections:[
  { id:'c2b-1', ppt:{deck:'ch2old',a:91,b:94}, title:'2.7 进程概念、标识与状态',
