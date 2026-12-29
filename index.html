@@ -105,6 +105,19 @@
   .fb b{display:block; margin-bottom:2px;}
   .srcbox{margin-top:9px; padding:8px 10px; border-radius:10px; background:#fffaf0; border:1px dashed #e0c58a; font-size:13.5px; color:#6b4f16; white-space:pre-wrap;}
   .srcbox b{display:block; color:#8a5a00; margin-bottom:1px; font-size:13px;}
+  .ansimgs{margin-top:10px;}
+  .ansimgs-t{font-size:14px; color:#12395e; font-weight:700; margin-bottom:6px;}
+  .agal{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:9px;}
+  .agal figure{margin:0; border:1px solid var(--line); border-radius:11px; overflow:hidden; background:#fbfcfd; cursor:zoom-in;}
+  .agal img{display:block; width:100%; height:auto; background:#fff;}
+  .agal figcaption{font-size:12px; color:var(--muted); padding:5px 8px; line-height:1.4;}
+  .imgbox{position:fixed; inset:0; background:rgba(10,16,22,.95); z-index:100; display:none; flex-direction:column; align-items:center; justify-content:center; padding:14px;}
+  .imgbox img{max-width:100%; max-height:80vh; border-radius:8px; background:#fff; box-shadow:0 4px 30px rgba(0,0,0,.5);}
+  .imgbox .cap{color:#dfe8f0; font-size:14px; margin-top:10px; text-align:center; max-width:92%;}
+  .imgbox .close{position:absolute; top:12px; right:14px; color:#fff; font-size:15px; background:rgba(255,255,255,.18); border:none; border-radius:999px; padding:8px 14px; cursor:pointer;}
+  .imgbox .nav{display:flex; gap:14px; align-items:center; margin-top:10px; color:#fff;}
+  .imgbox .nav button{background:rgba(255,255,255,.18); color:#fff; border:none; border-radius:10px; padding:9px 16px; font-size:15px; cursor:pointer; min-height:44px;}
+  .imgbox .nav span{font-size:13px; opacity:.85;}
   textarea.ans{
     width:100%; min-height:92px; border:1.5px solid var(--line); border-radius:12px; padding:10px 12px;
     font-size:16px; font-family:inherit; resize:vertical; background:#fff; color:var(--ink);
@@ -140,9 +153,15 @@
   <nav class="tabs" id="tabs"></nav>
 </header>
 <main id="main"></main>
+<div class="imgbox" id="imgbox">
+  <button class="close" id="imgboxClose">关闭 ✕</button>
+  <img id="imgboxImg" alt=""><div class="cap" id="imgboxCap"></div>
+  <div class="nav"><button id="imgboxPrev">← 上一张</button><span id="imgboxCnt"></span><button id="imgboxNext">下一张 →</button></div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script src="bank.js?v=426"></script>
+<script src="src/ans_imgs.js?v=1"></script>
 <script>
 (function(){
   'use strict';
@@ -355,6 +374,7 @@
         var rightTxt = q.type==='tf' ? (q.ans ? '对' : '错') : labels[q.ans]+'. '+q.opts[q.ans];
         h += '<div class="fb '+(ans.ok?'right':'wrong')+'"><b>'+(ans.ok?'✅ 回答正确':'❌ 回答错误')+'（正确答案：'+esc(rightTxt)+'）</b>'+esc(q.exp)+'</div>';
         h += '<div class="srcbox"><b>📌 考点出处</b>'+esc(q.src)+'</div>';
+        h += answerImgsHtml(q);
       }
     } else {
       var btnLabel = (q.type==='op') ? '查看参考操作/答案' : '查看参考答案';
@@ -365,11 +385,13 @@
         } else {
           h += '<div class="fb info"><b>📖 参考答案</b>'+esc(q.exp)+'</div>';
           h += '<div class="srcbox"><b>📌 考点出处</b>'+esc(q.src)+'</div>';
+        h += answerImgsHtml(q);
           h += '<div class="row" style="margin-top:10px"><button class="btn ok" id="btnSelfOk">我答对了</button><button class="btn bad" id="btnSelfBad">没答对</button></div>';
         }
       } else {
         h += '<div class="fb info"><b>📖 参考答案</b>'+esc(q.exp)+'</div>';
         h += '<div class="srcbox"><b>📌 考点出处</b>'+esc(q.src)+'</div>';
+        h += answerImgsHtml(q);
         h += '<div class="fb '+(ans.ok?'right':'wrong')+'"><b>'+(ans.ok?'已记为：答对':'已记为：答错（已进错题本）')+'</b></div>';
       }
     }
@@ -411,6 +433,46 @@
       var el = $('timer'); if (el) el.textContent = '⏱ ' + fmtTime((Date.now()-S.startAt)/1000);
     }, 1000);
     var tel = $('timer'); if (tel) tel.textContent = '⏱ ' + fmtTime((Date.now()-S.startAt)/1000);
+    bindAnsImgs();
+  }
+
+  /* ---- 简答/操作题答案配图 ---- */
+  var IB={list:[], idx:0};
+  function imgPath(k){ return k.indexOf('lab')===0 ? 'img/lab/'+k+'.jpg' : 'img/slides/'+k+'.jpg'; }
+  function answerImgsHtml(q){
+    var keys = (window.ANS_IMGS||{})[q.id];
+    if (!keys || !keys.length) return '';
+    var caps = window.ANS_CAPS||{};
+    var h = '<div class="ansimgs"><div class="ansimgs-t">🖼 答案配图（点图放大，可左右翻页）</div><div class="agal">';
+    keys.forEach(function(k, i){
+      h += '<figure data-ib="'+i+'"><img loading="lazy" src="'+imgPath(k)+'" alt=""><figcaption>'+esc(caps[k]||k)+'</figcaption></figure>';
+    });
+    return h + '</div></div>';
+  }
+  function bindAnsImgs(){
+    var figs = document.querySelectorAll('.agal figure');
+    for (var i=0;i<figs.length;i++) figs[i].onclick = function(){
+      var q = qById(S.list[S.idx]);
+      var keys = ((window.ANS_IMGS||{})[q.id])||[];
+      IB.list = keys; IB.idx = parseInt(this.getAttribute('data-ib'),10)||0;
+      showIB(); $('imgbox').style.display='flex';
+    };
+  }
+  function showIB(){
+    var k = IB.list[IB.idx], caps = window.ANS_CAPS||{};
+    $('imgboxImg').src = imgPath(k); $('imgboxCap').textContent = caps[k]||k;
+    $('imgboxCnt').textContent = (IB.idx+1)+' / '+IB.list.length;
+    $('imgboxPrev').style.display = IB.list.length>1 ? '' : 'none';
+    $('imgboxNext').style.display = IB.list.length>1 ? '' : 'none';
+  }
+  if ($('imgboxClose')) {
+    $('imgboxClose').onclick = function(){ $('imgbox').style.display='none'; };
+    $('imgbox').onclick = function(e){ if (e.target === this) this.style.display='none'; };
+    $('imgboxPrev').onclick = function(e){ e.stopPropagation(); IB.idx=(IB.idx-1+IB.list.length)%IB.list.length; showIB(); };
+    $('imgboxNext').onclick = function(e){ e.stopPropagation(); IB.idx=(IB.idx+1)%IB.list.length; showIB(); };
+    document.addEventListener('keydown', function(e){
+      if ($('imgbox').style.display==='flex'){ if(e.key==='Escape') $('imgbox').style.display='none'; if(e.key==='ArrowLeft') $('imgboxPrev').click(); if(e.key==='ArrowRight') $('imgboxNext').click(); }
+    });
   }
 
   function answerChoice(q, i){
