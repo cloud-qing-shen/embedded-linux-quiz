@@ -537,7 +537,7 @@
 
   /* ---- 简答/操作题答案配图 ---- */
   var IB={list:[], idx:0};
-  function imgPath(k){ return k.indexOf('lab')===0 ? 'img/lab/'+k+'.jpg' : 'img/slides/'+k+'.jpg?v=4'; }
+  function imgPath(k){ return k.indexOf('lab')===0 ? 'img/lab/'+k+'.jpg' : 'img/slides/'+k+'.jpg?v=5'; }
   function buildBackStr(){
     var back='ch='+S.chapter;
     if (S.chapter!=='paper') back += '&sub='+encodeURIComponent(S.sub)+'&type='+S.type+'&order='+S.order+'&idx='+S.idx+(S.onlyWrong?'&wrong=1':'');
