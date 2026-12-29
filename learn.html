@@ -166,6 +166,27 @@
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function shuffle(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   function qById(id){ for (var i=0;i<BANK.length;i++) if (BANK[i].id===id) return BANK[i]; return null; }
+  /* ---- 单选题选项乱序（学后自测每次进入重新打乱）---- */
+  function remapExp(exp, ord){
+    var labels=['A','B','C','D','E','F'];
+    function disp(ch){ var oi=ch.charCodeAt(0)-65; var pos=ord.indexOf(oi); return pos>=0?labels[pos]:ch; }
+    function mapList(t){ return t.replace(/[A-D]/g, function(c){ return disp(c); }); }
+    var t=String(exp||'');
+    t=t.replace(/([✅❌])\s*([A-D])(?![A-Za-z])((?:[、，,和与]\s*[A-D](?![A-Za-z]))*)/g, function(m,mark,first,rest){ return mark+disp(first)+rest.replace(/[A-D](?![A-Za-z])/g, function(c){ return disp(c); }); });
+    t=t.replace(/([A-D](?:\s*\/\s*[A-D])+)(?=\s*(?:都|均|正确|错误|非|是|要点|课件|为))/g, function(m){ return mapList(m); });
+    t=t.replace(/([；;。，,（(]\s*)([A-D])(?=\s*(?:是|与|描述|只|非|均|都|正确|错误|属于|为))/g, function(m,pre,ch){ return pre+disp(ch); });
+    t=t.replace(/(选项|答案|选)(\s*)([A-D])(?![A-Za-z])/g, function(m,p,sp,ch){ return p+sp+disp(ch); });
+    return t;
+  }
+  function stOrder(q){
+    if (q.type!=='single') return null;
+    if (!ST.orders) ST.orders={};
+    if (Array.isArray(ST.orders[q.id])) return ST.orders[q.id];
+    var ord=[]; for(var i=0;i<q.opts.length;i++) ord.push(i);
+    shuffle(ord);
+    ST.orders[q.id]=ord;
+    return ord;
+  }
   function toast(m){ var t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(function(){t.style.display='none';},1600); }
 
   var LKEY='emb_learn_v3', store={learned:{}, last:''};
@@ -221,7 +242,7 @@
     if(onlyIds) qs=onlyIds.map(qById).filter(Boolean);
     else if(mode==='quick') qs=shuffle(objs.slice()).slice(0,Math.min(4, objs.length));
     else qs=shuffle(objs.slice()).concat(shuffle(subs.slice()));
-    ST={secId:secId, qs:qs, i:0, right:0, wrong:[], state:null, revealed:false, mode:(onlyIds?'wrong':(mode||'full'))};
+    ST={secId:secId, qs:qs, i:0, right:0, wrong:[], state:null, revealed:false, orders:{}, mode:(onlyIds?'wrong':(mode||'full'))};
   }
   function renderTestBox(){
     var sid=ST.secId, objN=(SEC_OBJ[sid]||[]).length, subN=(SEC_SUBJ[sid]||[]).length;
@@ -246,15 +267,18 @@
     h+='<div class="q"><span class="qtype2">'+({single:'单选',tf:'判断',short:'简答/分析',op:'操作题'})[q.type]+'</span>'+esc(q.q)+'</div>';
     if(q.code) h+='<pre style="background:#0f2233;color:#e7eff7;border-radius:9px;padding:9px 11px;overflow-x:auto;font-size:12.5px;white-space:pre;">'+esc(q.code)+'</pre>';
     if(q.type==='single'||q.type==='tf'){
-      var opts=(q.type==='tf')?['对','错']:q.opts, labels=['A','B','C','D'];
+      var labels=['A','B','C','D'];
+      var ord=(q.type==='single')?stOrder(q):null;
+      var opts=(q.type==='tf')?['对','错']:(ord?ord.map(function(oi){return q.opts[oi];}):q.opts);
+      var fbExp=(q.type==='single'&&ord)?remapExp(q.exp,ord):q.exp;
       for(var i=0;i<opts.length;i++){
         var cls='opt';
-        if(ST.state){ if(q.type==='tf'){ if(i===(q.ans?0:1)) cls+=' showok'; } else if(i===q.ans) cls+=' showok'; if(ST.state.choice===i) cls += ST.state.ok?' ok':' bad'; }
+        if(ST.state){ if(q.type==='tf'){ if(i===(q.ans?0:1)) cls+=' showok'; } else if((ord?ord[i]:i)===q.ans) cls+=' showok'; if(ST.state.choice===i) cls += ST.state.ok?' ok':' bad'; }
         h+='<button class="'+cls+'" data-mq="'+i+'"><span class="lbl">'+(q.type==='tf'?(i===0?'✓':'✗'):labels[i])+'</span><span>'+esc(opts[i])+'</span></button>';
       }
       if(ST.state){
-        var rightTxt=q.type==='tf'?(q.ans?'对':'错'):labels[q.ans]+'. '+q.opts[q.ans];
-        h+='<div class="fb '+(ST.state.ok?'right':'wrong')+'"><b>'+(ST.state.ok?'✅ 答对了':'❌ 答错了')+'（正确答案：'+esc(rightTxt)+'）</b>'+esc(q.exp)+'</div>';
+        var rightTxt=q.type==='tf'?(q.ans?'对':'错'):labels[ord?ord.indexOf(q.ans):q.ans]+'. '+q.opts[q.ans];
+        h+='<div class="fb '+(ST.state.ok?'right':'wrong')+'"><b>'+(ST.state.ok?'✅ 答对了':'❌ 答错了')+'（正确答案：'+esc(rightTxt)+'）</b>'+esc(fbExp)+'</div>';
         h+='<div class="srcbox">📌 考点出处：'+esc(q.src)+'</div>';
         h+=answerImgsHtml(q);
         h+='<div class="row" style="margin-top:10px"><button class="btn small" id="stNext">'+(ST.i+1>=ST.qs.length?'看结果':'下一题 →')+'</button></div>';
@@ -291,7 +315,7 @@
     for(var i=0;i<btns.length;i++) btns[i].onclick=function(){
       if(ST.state) return;
       var idx=parseInt(this.getAttribute('data-mq'),10), q=ST.qs[ST.i];
-      var ok=(q.type==='tf')?((idx===0)===q.ans):(idx===q.ans);
+      var ok=(q.type==='tf')?((idx===0)===q.ans):((stOrder(q)[idx])===q.ans);
       recordResult(q, ok); rerenderTest();
     };
     var rv=box.querySelector('#stReveal'); if(rv) rv.onclick=function(){ ST.revealed=true; rerenderTest(); };

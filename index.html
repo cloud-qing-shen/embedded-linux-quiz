@@ -176,17 +176,46 @@
 (function(){
   'use strict';
   var KEY = 'emb_quiz_v2';
-  var store = { hist: {}, sel: {}, pos: {} };
+  var store = { hist: {}, sel: {}, pos: {}, opt: {} };
   try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); if (p && p.hist) store = p; } } catch(e){}
   if (!store.hist) store.hist = {};
   if (!store.sel) store.sel = {};
   if (!store.pos) store.pos = {};
+  if (!store.opt) store.opt = {};
 
   function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function shuffle(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   function qById(id){ for (var i=0;i<BANK.length;i++) if (BANK[i].id===id) return BANK[i]; return null; }
+  /* ---- 选项乱序：每个单选题按 id 固化一份打乱后的显示顺序，并把解析里的 A/B/C/D 同步改写 ---- */
+  function remapExp(exp, ord){
+    var labels=['A','B','C','D','E','F'];
+    function disp(ch){ var oi=ch.charCodeAt(0)-65; var pos=ord.indexOf(oi); return pos>=0?labels[pos]:ch; }
+    function mapList(t){ return t.replace(/[A-D]/g, function(c){ return disp(c); }); }
+    var t=String(exp||'');
+    t=t.replace(/([✅❌])\s*([A-D])(?![A-Za-z])((?:[、，,和与]\s*[A-D](?![A-Za-z]))*)/g, function(m,mark,first,rest){ return mark+disp(first)+rest.replace(/[A-D](?![A-Za-z])/g, function(c){ return disp(c); }); });
+    t=t.replace(/([A-D](?:\s*\/\s*[A-D])+)(?=\s*(?:都|均|正确|错误|非|是|要点|课件|为))/g, function(m){ return mapList(m); });
+    t=t.replace(/([；;。，,（(]\s*)([A-D])(?=\s*(?:是|与|描述|只|非|均|都|正确|错误|属于|为))/g, function(m,pre,ch){ return pre+disp(ch); });
+    t=t.replace(/(选项|答案|选)(\s*)([A-D])(?![A-Za-z])/g, function(m,p,sp,ch){ return p+sp+disp(ch); });
+    return t;
+  }
+  function getOrder(q){
+    if (q.type!=='single') return null;
+    var n=q.opts.length, i;
+    var o=store.opt[q.id];
+    if (Array.isArray(o) && o.length===n) return o;
+    if (store.hist[q.id] && typeof store.sel[q.id]==='number') {
+      var id=[]; for(i=0;i<n;i++) id.push(i);
+      store.opt[q.id]=id; save(); return id;
+    }
+    var ord=[]; for(i=0;i<n;i++) ord.push(i);
+    shuffle(ord);
+    store.opt[q.id]=ord; save();
+    return ord;
+  }
+  function orderOfCorrect(q, ord){ return (q.type==='single' && ord) ? ord.indexOf(q.ans) : (q.type==='tf' ? (q.ans?0:1) : q.ans); }
+
   function chName(id){ for (var i=0;i<CHAPTERS.length;i++) if (CHAPTERS[i].id===id) return CHAPTERS[i].name; return ''; }
   function chapterQs(ch){ return BANK.filter(function(q){ return ch==='all' || q.ch===ch; }); }
   function wrongIds(ch){
@@ -237,7 +266,7 @@
     var h = '<div class="card">'
       + '<div class="row" style="margin-bottom:4px"><a class="btn small" href="learn.html" style="text-decoration:none">📚 先去知识点学习页（讲解+整段PPT+学后自测）</a></div>'
       + '<h1>按章节刷题 · 每题都有考点出处</h1>'
-      + '<p class="lead">题库共 '+total+' 题（单选 '+byType.single+' · 判断 '+byType.tf+' · 简答/分析 '+byType.short+' · 操作 '+byType.op+'）：覆盖《总结复习》全部考点、《模拟题》13 题原卷、《习题讲解》实验一/二原题。每道题解析后附「考点出处」并可跳转对应知识点。已作答记录会保存，切章节/切题型/刷新后回来还在。</p>'
+      + '<p class="lead">题库共 '+total+' 题（单选 '+byType.single+' · 判断 '+byType.tf+' · 简答/分析 '+byType.short+' · 操作 '+byType.op+'）：覆盖《总结复习》全部考点、《模拟题》13 题原卷、《习题讲解》实验一/二原题。每道题解析后附「考点出处」并可跳转对应知识点。已作答记录会保存，切章节/切题型/刷新后回来还在。单选题选项每次随机打乱顺序（解析里的字母同步对应新位置）。</p>'
       + '<div class="stats">'
       + '<div class="stat"><b>'+done+'<small style="font-size:13px;color:#8a96a3">/'+total+'</small></b><span>已做题</span></div>'
       + '<div class="stat"><b>'+ok+'</b><span>答对过</span></div>'
@@ -295,7 +324,7 @@
       startSession('all', {order:'seq', sub:'all', type:'all', onlyWrong:true, resume:false});
     };
     $('btnReset').onclick = function(){
-      if (confirm('确定清空全部做题记录和错题本吗？')) { store.hist = {}; store.sel = {}; store.pos = {}; save(); renderHome(); toast('已清空'); }
+      if (confirm('确定清空全部做题记录和错题本吗？')) { store.hist = {}; store.sel = {}; store.pos = {}; store.opt = {}; save(); renderHome(); toast('已清空'); }
     };
   }
 
@@ -310,7 +339,7 @@
       var choice = null;
       if (q.type==='single' || q.type==='tf'){
         if (typeof store.sel[id] === 'number') choice = store.sel[id];
-        else if (ok) choice = (q.type==='tf') ? (q.ans?0:1) : q.ans;
+        else if (ok) choice = (q.type==='tf') ? (q.ans?0:1) : orderOfCorrect(q, getOrder(q));
         else choice = -1;
       }
       ses[id] = { choice: choice, ok: ok, ms: 0, fromStore: true };
@@ -351,7 +380,7 @@
     renderQuiz();
   }
   function restartClear(){
-    S.list.forEach(function(id){ delete store.hist[id]; delete store.sel[id]; });
+    S.list.forEach(function(id){ delete store.hist[id]; delete store.sel[id]; delete store.opt[id]; });
     delete store.pos[sessKey()];
     save();
     startSession(S.chapter, {order:S.order, sub:S.sub, type:S.type, onlyWrong:S.onlyWrong, resume:false});
@@ -417,22 +446,24 @@
 
     if (q.type === 'single' || q.type === 'tf') {
       var labels = ['A','B','C','D','E','F'];
-      var opts = (q.type === 'tf') ? ['对', '错'] : q.opts;
+      var ord = (q.type === 'single') ? getOrder(q) : null;
+      var opts = (q.type === 'tf') ? ['对', '错'] : (ord ? ord.map(function(oi){ return q.opts[oi]; }) : q.opts);
+      var fbExp = (q.type === 'single' && ord) ? remapExp(q.exp, ord) : q.exp;
       for (var i=0;i<opts.length;i++){
         var cls = 'opt';
         var lbl = q.type==='tf' ? (i===0?'✓':'✗') : labels[i];
         if (ans) {
           cls += ' disabled';
           if (q.type==='tf') { if (i === (q.ans ? 0 : 1)) cls += ' show-ok'; }
-          else if (i === q.ans) cls += ' show-ok';
+          else if ((ord ? ord[i] : i) === q.ans) cls += ' show-ok';
           if (ans.choice === i && !ans.ok) cls += ' sel-bad';
           if (ans.choice === i && ans.ok) cls += ' sel-ok';
         }
         h += '<button class="'+cls+'" data-opt="'+i+'"><span class="lbl">'+lbl+'</span><span>'+esc(opts[i])+'</span></button>';
       }
       if (ans) {
-        var rightTxt = q.type==='tf' ? (q.ans ? '对' : '错') : labels[q.ans]+'. '+q.opts[q.ans];
-        h += '<div class="fb '+(ans.ok?'right':'wrong')+'"><b>'+(ans.ok?'✅ 回答正确':'❌ 回答错误')+'（正确答案：'+esc(rightTxt)+'）</b>'+esc(q.exp)+'</div>';
+        var rightTxt = q.type==='tf' ? (q.ans ? '对' : '错') : labels[orderOfCorrect(q, ord)]+'. '+q.opts[q.ans];
+        h += '<div class="fb '+(ans.ok?'right':'wrong')+'"><b>'+(ans.ok?'✅ 回答正确':'❌ 回答错误')+'（正确答案：'+esc(rightTxt)+'）</b>'+esc(fbExp)+'</div>';
         h += '<div class="srcbox"><b>📌 考点出处</b>'+esc(q.src)+'</div>';
         h += answerImgsHtml(q);
         h += learnLinkHtml(q);
@@ -563,7 +594,9 @@
 
   function answerChoice(q, i){
     if (S.session[q.id]) return;
-    var ok = (q.type === 'tf') ? ((i === 0) === q.ans) : (i === q.ans);
+    var ok;
+    if (q.type === 'tf') ok = ((i === 0) === q.ans);
+    else { var ord = getOrder(q); ok = (ord[i] === q.ans); }
     S.session[q.id] = { choice: i, ok: ok, ms: Date.now()-S.qStartAt };
     store.hist[q.id] = ok ? 'ok' : 'bad';
     store.sel[q.id] = i;
