@@ -11,6 +11,7 @@
    习题讲解1 = 习题讲解.docx（实验一评分点）；习题讲解2 = 习题讲解2.docx（实验二评分点） */
 const CHAPTERS = [
   { id: 'all',  name: '全部' },
+  { id: 'paper', name: '🎲 随机组卷' },
   { id: 'c1',   name: '第1章 概述' },
   { id: 'c2a',  name: '第2章·上 命令/工具' },
   { id: 'c2b',  name: '第2章·下 进程/IPC/线程' },

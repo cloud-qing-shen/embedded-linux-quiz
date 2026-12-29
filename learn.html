@@ -102,6 +102,7 @@
   .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;}
   .pager{display:flex;justify-content:space-between;margin-top:12px;}
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(20,30,40,.86);color:#fff;padding:8px 15px;border-radius:999px;font-size:14px;z-index:120;display:none;}
+  #btnBackQuiz{left:12px;right:auto;background:#eaf7ee;color:#0b6b3a;border:1.5px solid #9fd3b0;display:none;font-weight:700;}
   .jump{position:fixed;right:16px;bottom:18px;z-index:40;background:#1b4f72;color:#fff;border:none;border-radius:999px;padding:10px 14px;font-size:13.5px;box-shadow:0 3px 12px rgba(0,0,0,.25);cursor:pointer;}
   .notes-page .group{margin-bottom:14px;}
   .notes-page h2{font-size:18px;color:var(--blue);margin:14px 0 6px;}
@@ -148,6 +149,7 @@
   <main class="content" id="main"></main>
 </div>
 <button class="jump" id="btnJump" title="跳到本页文字精讲">↓ 精讲</button>
+<a class="jump" id="btnBackQuiz" href="index.html">← 返回继续答题</a>
 <div class="lbx" id="lbx"><button class="close" id="lbxClose">关闭 ✕</button><img id="lbxImg" alt=""><div class="cap" id="lbxCap"></div><div class="nav"><button id="lbxPrev">← 上一张</button><span id="lbxCnt"></span><button id="lbxNext">下一张 →</button></div></div>
 <div class="toast" id="toast"></div>
 
@@ -433,10 +435,23 @@
     if($('lbx').style.display==='flex'){ if(e.key==='Escape') $('lbx').style.display='none'; if(e.key==='ArrowLeft') $('lbxPrev').click(); if(e.key==='ArrowRight') $('lbxNext').click(); }
   });
 
+  function getBackHref(){ try{ return sessionStorage.getItem('learn_back') || ''; }catch(e){ return ''; } }
+  function syncBackBtn(){
+    var b=getBackHref(), el=$('btnBackQuiz');
+    if(!el) return;
+    if(b){ el.href='index.html#'+b; el.style.display='inline-flex'; }
+    else el.style.display='none';
+  }
   function route(){
-    var hash=decodeURIComponent(location.hash||'');
-    if(hash==='#notes'){ renderNotesPage(); return; }
-    if(hash.indexOf('#sec=')===0){ renderSection(hash.slice(5)); return; }
+    var raw=location.hash||'';
+    if(raw==='#notes'){ syncBackBtn(); renderNotesPage(); return; }
+    var m=/^#sec=([a-z0-9-]+)(?:&back=(.+))?$/.exec(raw);
+    if(m){
+      if(m[2]){ try{ sessionStorage.setItem('learn_back', decodeURIComponent(m[2])); }catch(e){} }
+      syncBackBtn();
+      renderSection(m[1]); return;
+    }
+    syncBackBtn();
     renderSection(store.last || flat[0].sec.id);
   }
   window.addEventListener('hashchange', route);
