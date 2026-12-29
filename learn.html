@@ -155,7 +155,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="bank.js?v=433"></script>
-<script src="src/slide_meta.js?v=2"></script>
+<script src="src/slide_meta.js?v=3"></script>
 <script src="src/ans_imgs.js?v=1"></script>
 <script src="src/q2sec.js?v=1"></script>
 <script src="src/learn_a.js?v=7"></script>
@@ -228,7 +228,7 @@
 
   /* ---------- 学后自测（完整版：覆盖本节全部考点题） ---------- */
   var ST=null;
-  function imgPath(k){ return k.indexOf('lab')===0 ? 'img/lab/'+k+'.jpg' : 'img/slides/'+k+'.jpg'; }
+  function imgPath(k){ return k.indexOf('lab')===0 ? 'img/lab/'+k+'.jpg' : 'img/slides/'+k+'.jpg?v=4'; }
   function answerImgsHtml(q){
     var keys=(window.ANS_IMGS||{})[q.id]; if(!keys||!keys.length) return '';
     var caps=window.ANS_CAPS||{};
@@ -339,7 +339,7 @@
         var title=tt[String(n)]||('第 '+n+' 页');
         var cutList=cc[String(n)]||[], cutTxt=ctt[String(n)]||[];
         h+='<figure class="pptslide"><div class="cap"><b>P'+n+'</b><span>'+esc(title)+'</span></div>';
-        h+='<img loading="lazy" src="img/slides/'+dk+'_p'+n+'.jpg" alt="P'+n+'">';
+        h+='<img loading="lazy" src="img/slides/'+dk+'_p'+n+'.jpg?v=4" alt="P'+n+'">';
         if(cutList.length || cutTxt.length){
           h+='<div class="cut"><div class="cut-t">🔧 本页已去遮挡：原来盖住文字的 '+(cutList.length?'截图':'文本框')+'已移到下方，正文可正常阅读：</div>';
           cutTxt.forEach(function(t){ h+='<div class="cuttext">'+esc(t)+'</div>'; });
@@ -354,7 +354,7 @@
     if (sec.slides && sec.slides.length){
       var h2='<div class="card pptcard" id="pptcard"><div class="ppt-head"><b>🖼 本节的实验实机截图（上下滑动逐张看）</b><span>共 '+sec.slides.length+' 张</span></div><div class="pptscroll">';
       sec.slides.forEach(function(sl,i){
-        var src = sl[0].indexOf('lab')===0 ? 'img/lab/'+sl[0] : 'img/slides/'+sl[0]+'.jpg';
+        var src = sl[0].indexOf('lab')===0 ? 'img/lab/'+sl[0] : 'img/slides/'+sl[0]+'.jpg?v=4';
         h2+='<figure class="pptslide"><div class="cap"><b>'+(i+1)+'</b><span>'+esc(sl[1])+'</span></div><img loading="lazy" src="'+src+'" alt=""></figure>';
       });
       h2+='<div class="pptend">— 截图结束 · 下面是文字精讲 —</div></div></div>';
