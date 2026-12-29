@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>嵌入式Linux 从零学习 · 知识点 + 截图 + 小测 + 手写笔记</title>
+<title>嵌入式Linux 从零学习 · 重点考什么 + 整段PPT逐页看</title>
 <style>
   :root{ --bg:#eef2f6; --card:#fff; --ink:#1f2328; --muted:#5b6570; --blue:#1b4f72; --blue2:#2e86c1; --line:#d5dde5; --ok:#1e8e4e; --okbg:#eaf7ee; --bad:#c93c3c; --badbg:#fdeeee; --gold:#8a5a00; --goldbg:#fffaf0; }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -34,7 +34,34 @@
   .crumbs{font-size:13px;color:var(--muted);margin:2px 2px 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .card{background:var(--card);border-radius:16px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 6px rgba(20,40,60,.08);}
   h1.sec-title{font-size:22px;color:var(--blue);margin:0 0 8px;}
-  .lead{background:#f0f7fd;border-left:4px solid var(--blue2);border-radius:0 8px 8px 0;padding:8px 12px;font-size:16.5px;font-weight:600;color:#12395e;margin:4px 0 10px;}
+  /* 本节重点考什么 */
+  .examhead{background:linear-gradient(180deg,#f3f9ff,#fff);border:1.5px solid #c7dbf3;}
+  .eh-title{font-size:18.5px;font-weight:800;color:#12395e;margin-bottom:6px;}
+  .eh-lead{background:#fff;border-left:4px solid var(--blue2);border-radius:0 8px 8px 0;padding:8px 12px;font-size:16.5px;font-weight:600;color:#12395e;margin:4px 0 8px;}
+  .eh-row{display:flex;gap:8px;margin:7px 0;align-items:flex-start;}
+  .eh-tag{flex:0 0 auto;font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px;margin-top:2px;white-space:nowrap;}
+  .eh-tag.exam{background:#e8f1fb;color:#1b5e9c;}
+  .eh-tag.mem{background:#fff4d6;color:#8a5a00;}
+  .eh-tag.warn{background:#fde8e8;color:#a33;}
+  .eh-row .eh-text{font-size:15.5px;}
+  .eh-row ul{margin:0;padding-left:20px;}
+  .eh-row li{margin:2px 0;}
+  /* 整段PPT上下滑动 */
+  .pptcard{padding:12px 12px 14px;}
+  .ppt-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:2px 4px 8px;}
+  .ppt-head b{font-size:17px;color:#12395e;}
+  .ppt-head span{font-size:12.5px;color:var(--muted);}
+  .pptscroll{display:flex;flex-direction:column;gap:12px;}
+  .pptslide{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;}
+  .pptslide .cap{display:flex;gap:8px;align-items:baseline;padding:6px 10px;background:#f3f7fb;border-bottom:1px solid var(--line);font-size:13px;color:#12395e;}
+  .pptslide .cap b{flex:0 0 auto;color:#1b4f72;font-size:13.5px;}
+  .pptslide .cap span{color:var(--muted);}
+  .pptslide img{display:block;width:100%;height:auto;background:#fff;}
+  .pptslide .note{font-size:12px;color:#8a5a00;background:#fffaf0;padding:4px 10px;border-top:1px dashed #e0c58a;}
+  .cut{margin:0;padding:8px 10px 10px;background:#fffaf0;border-top:1px dashed #e0c58a;}
+  .cut .cut-t{font-size:12.5px;color:#8a5a00;margin-bottom:6px;}
+  .cut img{display:block;max-width:100%;height:auto;border-radius:8px;border:1px solid #ecd9ab;margin:6px 0;}
+  .pptend{font-size:13px;color:var(--muted);text-align:center;padding:4px;}
   .kbody h4{font-size:17px;color:#0f4c75;margin:16px 0 5px;padding-left:8px;border-left:4px solid #2e86c1;}
   .kbody p{margin:8px 0;}
   .kbody ul,.kbody ol{margin:6px 0 8px;padding-left:22px;}
@@ -43,21 +70,10 @@
   .kbody b{color:#12395e;}
   pre.code{background:#0f2233;color:#e7eff7;border-radius:12px;padding:11px 13px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-size:13px;line-height:1.55;white-space:pre;margin:4px 0 6px;-webkit-overflow-scrolling:touch;}
   .codeh{font-size:15.5px;color:#0f4c75;font-weight:700;margin:14px 0 4px;}
-  .mnemonic{margin:12px 0 4px;background:#fff8e6;border:1px solid #f0d697;border-radius:10px;padding:8px 12px;font-size:15.5px;color:#6b4f16;}
-  .mnemonic b{color:#8a5a00;}
-  .pitfall{margin:10px 0 4px;background:#fdf0f0;border:1px solid #efc2c2;border-radius:10px;padding:8px 12px;font-size:15.5px;}
-  .pitfall b{color:#a33;}
-  .pitfall ul{margin:4px 0 0;padding-left:20px;}
-  .exam{margin:10px 0 2px;background:#f1f7ff;border:1px solid #c7dbf3;border-radius:10px;padding:8px 12px;font-size:15.5px;color:#1c4570;}
-  .exam b{color:#1b4f72;}
-  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:6px;}
-  .shot{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fbfcfd;cursor:zoom-in;}
-  .shot img{display:block;width:100%;height:auto;background:#fff;}
-  .shot figcaption{font-size:12.5px;color:var(--muted);padding:6px 9px;line-height:1.45;}
   .notesbox{margin-top:2px;border:1px dashed #e0c58a;background:var(--goldbg);border-radius:12px;padding:10px 14px;}
   .notesbox h3{margin:0 0 6px;font-size:16px;color:var(--gold);display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
   .notesbox ol{margin:0;padding-left:20px;}
-  .notesbox li{margin:5px 0;font-size:15.5px;transition:filter .15s;}
+  .notesbox li{margin:5px 0;font-size:15.5px;}
   .notesbox.blurred li span{filter:blur(6px);cursor:pointer;}
   .notesbox.blurred li span.revealed{filter:none;}
   .quizbox{margin-top:2px;border:1px solid #bfe3c8;background:#f6fcf8;border-radius:12px;padding:12px 14px;}
@@ -79,14 +95,14 @@
   .btn:active{opacity:.85;}
   .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;}
   .pager{display:flex;justify-content:space-between;margin-top:12px;}
-  .lightbox{position:fixed;inset:0;background:rgba(10,16,22,.95);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px 10px 10px;}
-  .lightbox img{max-width:100%;max-height:78vh;border-radius:8px;box-shadow:0 4px 30px rgba(0,0,0,.5);background:#fff;}
-  .lightbox .cap{color:#dfe8f0;font-size:14.5px;margin-top:10px;text-align:center;max-width:92%;}
-  .lightbox .lbnav{display:flex;gap:14px;align-items:center;margin-top:10px;color:#fff;}
-  .lightbox .lbnav button{background:rgba(255,255,255,.18);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-size:15px;cursor:pointer;min-height:44px;}
-  .lightbox .lbnav span{font-size:13.5px;opacity:.85;}
-  .lightbox .close{position:absolute;top:12px;right:14px;color:#fff;font-size:15px;background:rgba(255,255,255,.18);border:none;border-radius:999px;padding:8px 14px;cursor:pointer;}
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(20,30,40,.86);color:#fff;padding:8px 15px;border-radius:999px;font-size:14px;z-index:120;display:none;}
+  .lbx{position:fixed;inset:0;background:rgba(10,16,22,.96);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px 8px;}
+  .lbx img{max-width:100%;max-height:80vh;border-radius:8px;background:#fff;box-shadow:0 4px 30px rgba(0,0,0,.5);}
+  .lbx .cap{color:#dfe8f0;font-size:14px;margin-top:9px;text-align:center;max-width:92%;}
+  .lbx .nav{display:flex;gap:14px;align-items:center;margin-top:9px;color:#fff;}
+  .lbx .nav button{background:rgba(255,255,255,.18);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-size:15px;cursor:pointer;min-height:44px;}
+  .lbx .close{position:absolute;top:12px;right:14px;color:#fff;font-size:15px;background:rgba(255,255,255,.18);border:none;border-radius:999px;padding:8px 14px;cursor:pointer;}
+  .jump{position:fixed;right:16px;bottom:18px;z-index:40;background:#1b4f72;color:#fff;border:none;border-radius:999px;padding:10px 14px;font-size:13.5px;box-shadow:0 3px 12px rgba(0,0,0,.25);cursor:pointer;}
   .notes-page .group{margin-bottom:14px;}
   .notes-page h2{font-size:18px;color:var(--blue);margin:14px 0 6px;}
   .notes-page h3{font-size:15.5px;margin:10px 0 4px;color:#12395e;}
@@ -98,9 +114,10 @@
     aside::-webkit-scrollbar{display:none;}
     aside .ch,aside .pbar,aside .search{display:none;}
     aside .sec{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;}
+    .jump{right:10px;bottom:10px;}
   }
   @media print{
-    header.top,aside,.pager,.navlinks,.no-print,.quizbox{display:none!important;}
+    header.top,aside,.pager,.navlinks,.no-print,.quizbox,.jump,.pptcard{display:none!important;}
     body{background:#fff;font-size:12pt;}
     .layout{display:block;padding:0;}
     .card{box-shadow:none;border:none;padding:0;}
@@ -112,7 +129,7 @@
 <body>
 <header class="top">
   <div class="brandrow">
-    <div class="brand">嵌入式Linux 从零学习<span class="who">讲解 · 截图 · 口诀易错 · 学一点考一点 · 手写笔记</span></div>
+    <div class="brand">嵌入式Linux 从零学习<span class="who">先看重点考什么 → 整段PPT逐页滑 → 精讲代码 → 手写笔记 → 小测</span></div>
     <div class="navlinks">
       <a href="learn.html" class="active">📚 知识学习</a>
       <a href="index.html">✍️ 刷题练习</a>
@@ -124,27 +141,27 @@
   <aside id="side"></aside>
   <main class="content" id="main"></main>
 </div>
-<div class="lightbox" id="lightbox">
-  <button class="close" id="lbClose">关闭 ✕</button>
-  <img id="lbImg" alt=""><div class="cap" id="lbCap"></div>
-  <div class="lbnav"><button id="lbPrev">← 上一张</button><span id="lbCnt"></span><button id="lbNext">下一张 →</button></div>
-</div>
+<button class="jump" id="btnJump" title="跳到本页文字精讲">↓ 精讲</button>
+<div class="lbx" id="lbx"><button class="close" id="lbxClose">关闭 ✕</button><img id="lbxImg" alt=""><div class="cap" id="lbxCap"></div><div class="nav"><button id="lbxPrev">← 上一张</button><span id="lbxCnt"></span><button id="lbxNext">下一张 →</button></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="bank.js?v=426"></script>
-<script src="src/learn_a.js?v=4"></script>
-<script src="src/learn_b.js?v=4"></script>
+<script src="src/slide_meta.js?v=1"></script>
+<script src="src/learn_a.js?v=5"></script>
+<script src="src/learn_b.js?v=5"></script>
 <script>
 (function(){
   'use strict';
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  function qById(id){ for (var i=0;i<BANK.length;i++) if (BANK[i].id===id) return BANK[i]; return null; }
   function shuffle(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function qById(id){ for (var i=0;i<BANK.length;i++) if (BANK[i].id===id) return BANK[i]; return null; }
   function toast(m){ var t=$('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(function(){t.style.display='none';},1600); }
 
-  var LKEY='emb_learn_v1', store={learned:{}, last:''};
+  var LKEY='emb_learn_v2', store={learned:{}, last:''};
   try{ var raw=localStorage.getItem(LKEY); if(raw){ var p=JSON.parse(raw); if(p&&p.learned) store=p; } }catch(e){}
+  // 兼容旧记录
+  try{ var old=localStorage.getItem('emb_learn_v1'); if(old){ var op=JSON.parse(old); if(op&&op.learned){ for(var k in op.learned) if(!store.learned[k]) store.learned[k]=1; } } }catch(e){}
   function save(){ try{ localStorage.setItem(LKEY, JSON.stringify(store)); }catch(e){} }
 
   var flat=[];
@@ -152,26 +169,26 @@
   var learnedCount = function(){ return flat.filter(function(x){ return store.learned[x.sec.id]; }).length; };
 
   function renderSide(activeId, filter){
-    var f = (filter||'').trim().toLowerCase();
-    var h = '<input class="search" id="searchBox" placeholder="🔍 搜索知识点（标题/笔记）" value="'+esc(filter||'')+'">';
+    var f=(filter||'').trim().toLowerCase();
+    var h='<input class="search" id="searchBox" placeholder="🔍 搜索知识点（标题/笔记）" value="'+esc(filter||'')+'">';
     var n=learnedCount(), pct=Math.round(n/flat.length*100);
-    h += '<div class="pbar">已学完 <b>'+n+' / '+flat.length+'</b> 节 · 学习进度 '+pct+'%<div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+    h+='<div class="pbar">已学完 <b>'+n+' / '+flat.length+'</b> 节 · 学习进度 '+pct+'%<div class="bar"><i style="width:'+pct+'%"></i></div></div>';
     LEARN.forEach(function(ch){
-      var secs = ch.sections.filter(function(s){
+      var secs=ch.sections.filter(function(s){
         if(!f) return true;
-        var hay = (s.title+' '+(s.notes||[]).join(' ')+' '+(s.lead||'')).toLowerCase();
+        var hay=(s.title+' '+(s.notes||[]).join(' ')+' '+(s.lead||'')).toLowerCase();
         return hay.indexOf(f)>=0;
       });
       if(!secs.length) return;
-      h += '<div class="ch">'+esc(ch.name)+'</div>';
+      h+='<div class="ch">'+esc(ch.name)+'</div>';
       secs.forEach(function(s){
         var done=!!store.learned[s.id];
-        h += '<div class="sec'+(s.id===activeId?' active':'')+'" data-id="'+s.id+'"><span class="tick">'+(done?'✓':'')+'</span><span class="'+(done?'tdone':'')+'">'+esc(s.title)+'</span></div>';
+        h+='<div class="sec'+(s.id===activeId?' active':'')+'" data-id="'+s.id+'"><span class="tick">'+(done?'✓':'')+'</span><span class="'+(done?'tdone':'')+'">'+esc(s.title)+'</span></div>';
       });
     });
-    $('side').innerHTML = h;
+    $('side').innerHTML=h;
     var sb=$('searchBox');
-    if (sb) { sb.oninput=function(){ var pos=this.selectionStart; renderSide(activeId, this.value); var nb=$('searchBox'); if(nb){ nb.focus(); try{nb.setSelectionRange(pos,pos);}catch(e){} } }; }
+    if(sb) sb.oninput=function(){ var pos=this.selectionStart; renderSide(activeId,this.value); var nb=$('searchBox'); if(nb){ nb.focus(); try{nb.setSelectionRange(pos,pos);}catch(e){} } };
     var els=$('side').querySelectorAll('.sec');
     for(var i=0;i<els.length;i++) els[i].onclick=function(){ location.hash='sec='+this.getAttribute('data-id'); };
   }
@@ -180,27 +197,20 @@
   var MQ=null;
   function pickQuizQuestions(cfg){
     var pool;
-    if (cfg.ids && cfg.ids.length){
-      pool = [];
-      cfg.ids.forEach(function(id){ var q=qById(id); if (q && (q.type==='single'||q.type==='tf')) pool.push(q); });
+    if(cfg.ids && cfg.ids.length){
+      pool=[]; cfg.ids.forEach(function(id){ var q=qById(id); if(q&&(q.type==='single'||q.type==='tf')) pool.push(q); });
     } else {
-      pool = BANK.filter(function(q){
-        if (q.ch !== cfg.ch) return false;
-        if (cfg.sub && q.sub !== cfg.sub) return false;
-        return q.type==='single' || q.type==='tf';
-      });
+      pool=BANK.filter(function(q){ if(q.ch!==cfg.ch) return false; if(cfg.sub&&q.sub!==cfg.sub) return false; return q.type==='single'||q.type==='tf'; });
     }
     if(!pool.length) return [];
     var singles=shuffle(pool.filter(function(q){return q.type==='single';})), tfs=shuffle(pool.filter(function(q){return q.type==='tf';}));
-    var n=Math.min(cfg.n||3, pool.length), out=[];
+    var n=Math.min(cfg.n||4, pool.length), out=[];
     while(out.length<n && (singles.length||tfs.length)){
-      if(tfs.length && (out.length%3===2 || !singles.length)) out.push(tfs.shift());
-      else if(singles.length) out.push(singles.shift());
-      else out.push(tfs.shift());
+      if(tfs.length&&(out.length%3===2||!singles.length)) out.push(tfs.shift()); else if(singles.length) out.push(singles.shift()); else out.push(tfs.shift());
     }
     return shuffle(out);
   }
-  function startQuiz(cfg){ MQ={qs:pickQuizQuestions(cfg), i:0, right:0, state:null, cfg:cfg}; }
+  function startQuiz(cfg){ MQ={qs:pickQuizQuestions(cfg),i:0,right:0,state:null,cfg:cfg}; }
   function renderQuizBox(){
     var cfg=MQ.cfg;
     var goBtn='<a class="btn small ghost" href="index.html#ch='+cfg.ch+'">去本章刷全部题 →</a>';
@@ -215,10 +225,7 @@
     var opts=(q.type==='tf')?['对','错']:q.opts, labels=['A','B','C','D'];
     for(var i=0;i<opts.length;i++){
       var cls='opt';
-      if(MQ.state){
-        if(q.type==='tf'){ if(i===(q.ans?0:1)) cls+=' showok'; } else if(i===q.ans) cls+=' showok';
-        if(MQ.state.choice===i) cls += MQ.state.ok?' ok':' bad';
-      }
+      if(MQ.state){ if(q.type==='tf'){ if(i===(q.ans?0:1)) cls+=' showok'; } else if(i===q.ans) cls+=' showok'; if(MQ.state.choice===i) cls += MQ.state.ok?' ok':' bad'; }
       h+='<button class="'+cls+'" data-mq="'+i+'"><span class="lbl">'+(q.type==='tf'?(i===0?'✓':'✗'):labels[i])+'</span><span>'+esc(opts[i])+'</span></button>';
     }
     if(MQ.state){
@@ -236,8 +243,7 @@
       if(MQ.state) return;
       var idx=parseInt(this.getAttribute('data-mq'),10), q=MQ.qs[MQ.i];
       var ok=(q.type==='tf')?((idx===0)===q.ans):(idx===q.ans);
-      MQ.state={choice:idx, ok:ok}; if(ok) MQ.right++;
-      rerenderQuiz();
+      MQ.state={choice:idx,ok:ok}; if(ok) MQ.right++; rerenderQuiz();
     };
     var nx=box.querySelector('#mqNext'); if(nx) nx.onclick=function(){ MQ.i++; MQ.state=null; rerenderQuiz(); };
     var ag=box.querySelector('#mqAgain'); if(ag) ag.onclick=function(){ startQuiz(MQ.cfg); rerenderQuiz(); };
@@ -248,62 +254,84 @@
     box.parentNode.replaceChild(tmp.firstChild, box); bindQuizBox();
   }
 
-  /* ---------- 幻灯片查看器 ---------- */
-  var LB={items:[], idx:0};
-  function slideSrc(name){ return (name.indexOf('lab')===0) ? 'img/lab/'+name : 'img/slides/'+name+'.jpg'; }
-  function openLB(items, idx){ LB.items=items; LB.idx=idx; showLB(); $('lightbox').style.display='flex'; }
-  function showLB(){
-    var it=LB.items[LB.idx];
-    $('lbImg').src=slideSrc(it[0]); $('lbCap').textContent=it[1];
-    $('lbCnt').textContent=(LB.idx+1)+' / '+LB.items.length;
-    $('lbPrev').style.visibility = LB.items.length>1 ? 'visible':'hidden';
-    $('lbNext').style.visibility = LB.items.length>1 ? 'visible':'hidden';
+  /* ---------- 整段 PPT 上下滑动 ---------- */
+  function buildPptHtml(sec){
+    var titles=(window.SLIDE_TITLES||{}), cuts=(window.SLIDE_CUTS||{});
+    if (sec.ppt && sec.ppt.deck){
+      var dk=sec.ppt.deck, a=sec.ppt.a, b=sec.ppt.b;
+      var tt=titles[dk]||{}, cc=cuts[dk]||{};
+      var h='<div class="card pptcard" id="pptcard"><div class="ppt-head"><b>📺 本节对应的整段 PPT（上下滑动逐页看）</b><span>共 '+(b-a+1)+' 页 · 第 '+a+'–'+b+' 页 · 上下滑动逐页看（点图片可全屏放大）</span></div><div class="pptscroll">';
+      for(var n=a;n<=b;n++){
+        var title=tt[String(n)]||('第 '+n+' 页');
+        var cutList=cc[String(n)]||[];
+        h+='<figure class="pptslide"><div class="cap"><b>P'+n+'</b><span>'+esc(title)+'</span></div>';
+        h+='<img loading="lazy" src="img/slides/'+dk+'_p'+n+'.jpg" alt="P'+n+'">';
+        if(cutList.length){
+          h+='<div class="cut"><div class="cut-t">🔧 本页已去遮挡：原来盖在文字上的 '+cutList.length+' 张截图已移到这里，文字可正常阅读：</div>';
+          cutList.forEach(function(u){ h+='<img loading="lazy" src="'+u+'" alt="原页截图">'; });
+          h+='</div>';
+        }
+        h+='</figure>';
+      }
+      h+='<div class="pptend">— 本段 PPT 结束（第 '+b+' 页）· 下面是文字精讲 —</div></div></div>';
+      return h;
+    }
+    if (sec.slides && sec.slides.length){
+      var h2='<div class="card pptcard" id="pptcard"><div class="ppt-head"><b>🖼 本节的实验实机截图（上下滑动逐张看）</b><span>共 '+sec.slides.length+' 张</span></div><div class="pptscroll">';
+      sec.slides.forEach(function(sl,i){
+        var src = sl[0].indexOf('lab')===0 ? 'img/lab/'+sl[0] : 'img/slides/'+sl[0]+'.jpg';
+        h2+='<figure class="pptslide"><div class="cap"><b>'+(i+1)+'</b><span>'+esc(sl[1])+'</span></div><img loading="lazy" src="'+src+'" alt=""></figure>';
+      });
+      h2+='<div class="pptend">— 截图结束 · 下面是文字精讲 —</div></div></div>';
+      return h2;
+    }
+    return '';
   }
-  function closeLB(){ $('lightbox').style.display='none'; }
-  $('lbClose').onclick=closeLB;
-  $('lightbox').onclick=function(e){ if(e.target===this) closeLB(); };
-  $('lbPrev').onclick=function(e){ e.stopPropagation(); LB.idx=(LB.idx-1+LB.items.length)%LB.items.length; showLB(); };
-  $('lbNext').onclick=function(e){ e.stopPropagation(); LB.idx=(LB.idx+1)%LB.items.length; showLB(); };
-  document.addEventListener('keydown', function(e){
-    if($('lightbox').style.display==='flex'){ if(e.key==='Escape') closeLB(); if(e.key==='ArrowLeft') $('lbPrev').click(); if(e.key==='ArrowRight') $('lbNext').click(); }
-  });
 
-  /* ---------- 渲染一节 ---------- */
   function renderSection(secId){
     var idx=-1; for(var i=0;i<flat.length;i++) if(flat[i].sec.id===secId){ idx=i; break; }
     if(idx<0) idx=0;
     var item=flat[idx], sec=item.sec, chId=item.chId;
     store.last=secId; save();
     renderSide(secId,'');
-    startQuiz(sec.quiz||{ch:chId, n:3});
+    startQuiz(sec.quiz||{ch:chId,n:3});
     var done=!!store.learned[sec.id];
 
     var h='<div class="crumbs"><span>'+esc(item.chName)+' · 第 '+(idx+1)+' / '+flat.length+' 节</span><span style="flex:1"></span><button class="btn small '+(done?'green':'ghost')+'" id="btnLearned">'+(done?'✅ 已学完（点击取消）':'☐ 标记为已学完')+'</button></div>';
-    h+='<div class="card"><h1 class="sec-title">'+esc(sec.title)+'</h1>';
-    if(sec.lead) h+='<div class="lead">💡 '+esc(sec.lead)+'</div>';
-    h+='<div class="kbody">'+sec.html+'</div>';
-    if(sec.code && sec.code.length){
-      sec.code.forEach(function(cb){ h+='<div class="codeh">💻 '+esc(cb.t)+'</div><pre class="code">'+esc(cb.c)+'</pre>'; });
+
+    /* ① 本节重点考什么 */
+    h+='<div class="card examhead"><h1 class="sec-title">'+esc(sec.title)+'</h1><div class="eh-title">📌 本节重点考什么</div>';
+    if(sec.lead) h+='<div class="eh-lead">💡 '+esc(sec.lead)+'</div>';
+    if(sec.exam) h+='<div class="eh-row"><span class="eh-tag exam">怎么考</span><div class="eh-text">'+esc(sec.exam)+'</div></div>';
+    if(sec.mnemonic) h+='<div class="eh-row"><span class="eh-tag mem">口诀</span><div class="eh-text"><b>'+esc(sec.mnemonic)+'</b></div></div>';
+    if(sec.pitfalls && sec.pitfalls.length){
+      h+='<div class="eh-row"><span class="eh-tag warn">易错</span><div class="eh-text"><ul>';
+      sec.pitfalls.forEach(function(p){ h+='<li>'+p+'</li>'; });
+      h+='</ul></div></div>';
     }
-    if(sec.mnemonic) h+='<div class="mnemonic"><b>🧠 记忆口诀：</b>'+esc(sec.mnemonic)+'</div>';
-    if(sec.pitfalls && sec.pitfalls.length){ h+='<div class="pitfall"><b>⚠️ 易错警示（考场别踩）</b><ul>'; sec.pitfalls.forEach(function(p){ h+='<li>'+p+'</li>'; }); h+='</ul></div>'; }
-    if(sec.exam) h+='<div class="exam"><b>🎯 怎么考：</b>'+esc(sec.exam)+'</div>';
     h+='</div>';
 
-    if(sec.slides && sec.slides.length){
-      h+='<div class="card"><div class="row" style="margin-bottom:4px"><b style="color:#12395e;font-size:17px">🖼 课件 / 实机截图对照</b><span class="hint" style="font-size:13px;color:#5b6570">点图片进入放映，可左右翻页</span></div><div class="gallery">';
-      sec.slides.forEach(function(sl,i){
-        h+='<figure class="shot" data-i="'+i+'"><img loading="lazy" src="'+slideSrc(sl[0])+'" alt="'+esc(sl[1])+'"><figcaption>'+esc(sl[1])+'</figcaption></figure>';
-      });
-      h+='</div></div>';
+    /* ② 整段 PPT 上下滑动 */
+    h+=buildPptHtml(sec);
+
+    /* ③ 文字精讲 + 代码 */
+    hit: {
+      h+='<div class="card" id="detailcard"><div class="row" style="margin-bottom:4px"><b style="color:#12395e;font-size:17px">📖 文字精讲（看完 PPT 再对一遍）</b></div>';
+      h+='<div class="kbody">'+sec.html+'</div>';
+      if(sec.code && sec.code.length){
+        sec.code.forEach(function(cb){ h+='<div class="codeh">💻 '+esc(cb.t)+'</div><pre class="code">'+esc(cb.c)+'</pre>'; });
+      }
+      h+='</div>';
     }
 
+    /* ④ 手写笔记 */
     if(sec.notes && sec.notes.length){
       h+='<div class="card"><div class="notesbox" id="notesbox"><h3>✍️ 建议手写笔记（抄到笔记本，考场复习用）<button class="btn small ghost no-print" id="btnBlur" style="font-size:12.5px;min-height:32px;padding:4px 10px">🙈 遮住自测</button></h3><ol>';
       sec.notes.forEach(function(n){ h+='<li><span>'+esc(n)+'</span></li>'; });
       h+='</ol></div></div>';
     }
 
+    /* ⑤ 小测 */
     h+='<div class="card" id="quizcard">'+renderQuizBox()+'</div>';
     h+='<div class="pager">';
     h+=(idx>0)?'<a class="btn ghost" href="#sec='+flat[idx-1].sec.id+'">← 上一节</a>':'<span></span>';
@@ -317,22 +345,17 @@
       save(); toast(store.learned[sec.id]?'已标记学完 ✅':'已取消标记');
       renderSection(secId);
     };
-    var shots=document.querySelectorAll('.shot');
-    for(var k=0;k<shots.length;k++) shots[k].onclick=function(){ openLB(sec.slides, parseInt(this.getAttribute('data-i'),10)); };
     var bb=$('btnBlur'); if(bb) bb.onclick=function(){
       var nb=$('notesbox'); nb.classList.toggle('blurred');
       this.textContent = nb.classList.contains('blurred') ? '👀 显示答案' : '🙈 遮住自测';
       var spans=nb.querySelectorAll('li span'); for(var z=0;z<spans.length;z++) spans[z].classList.remove('revealed');
     };
     var nsp=$('notesbox');
-    if(nsp) nsp.addEventListener('click', function(e){
-      if(this.classList.contains('blurred') && e.target.tagName==='SPAN') e.target.classList.toggle('revealed');
-    });
+    if(nsp) nsp.addEventListener('click', function(e){ if(this.classList.contains('blurred') && e.target.tagName==='SPAN') e.target.classList.toggle('revealed'); });
     window.scrollTo(0,0);
     document.title=sec.title+' · 嵌入式Linux 从零学习';
   }
 
-  /* ---------- 手写笔记清单 ---------- */
   function renderNotesPage(){
     renderSide('__notes__','');
     var h='<div class="card notes-page"><div class="row"><h1 class="sec-title" style="margin:0">🖊 手写笔记清单（考场复习版）</h1><span style="flex:1"></span><button class="btn small no-print" onclick="window.print()">🖨 打印 / 存 PDF</button></div>';
@@ -348,6 +371,25 @@
     $('main').innerHTML=h; window.scrollTo(0,0); document.title='手写笔记清单 · 嵌入式Linux';
   }
 
+  /* ---------- 图片全屏查看 ---------- */
+  var LB={imgs:[],i:0};
+  function lbShow(){ var it=LB.imgs[LB.i]; $('lbxImg').src=it.src; $('lbxCap').textContent=it.cap; $('lbxCnt').textContent=(LB.i+1)+' / '+LB.imgs.length; }
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.tagName==='IMG' && e.target.closest && e.target.closest('.pptslide')){
+      var all=[].slice.call(document.querySelectorAll('.pptslide img'));
+      LB.imgs=all.map(function(im){ var fig=im.closest('.pptslide'); var cap=fig && fig.querySelector('.cap') ? fig.querySelector('.cap').textContent.trim() : ''; return {src:im.getAttribute('src'), cap:cap}; });
+      LB.i=all.indexOf(e.target); if(LB.i<0) LB.i=0;
+      lbShow(); $('lbx').style.display='flex';
+    }
+  });
+  $('lbxClose').onclick=function(){ $('lbx').style.display='none'; };
+  $('lbx').onclick=function(e){ if(e.target===this) this.style.display='none'; };
+  $('lbxPrev').onclick=function(e){ e.stopPropagation(); LB.i=(LB.i-1+LB.imgs.length)%LB.imgs.length; lbShow(); };
+  $('lbxNext').onclick=function(e){ e.stopPropagation(); LB.i=(LB.i+1)%LB.imgs.length; lbShow(); };
+  document.addEventListener('keydown', function(e){
+    if($('lbx').style.display==='flex'){ if(e.key==='Escape') $('lbx').style.display='none'; if(e.key==='ArrowLeft') $('lbxPrev').click(); if(e.key==='ArrowRight') $('lbxNext').click(); }
+  });
+
   function route(){
     var hash=decodeURIComponent(location.hash||'');
     if(hash==='#notes'){ renderNotesPage(); return; }
@@ -355,6 +397,7 @@
     renderSection(store.last || flat[0].sec.id);
   }
   window.addEventListener('hashchange', route);
+  $('btnJump').onclick=function(){ var el=$('detailcard'); if(el) el.scrollIntoView({behavior:'smooth'}); };
   route();
 })();
 </script>
